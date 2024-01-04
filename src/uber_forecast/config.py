@@ -17,3 +17,12 @@ def _deep_update(base: dict, updates: dict) -> dict:
         else:
             base[key] = value
     return base
+
+
+def load_config(path: str | Path | None = None, overrides: dict | None = None) -> dict[str, Any]:
+    path = Path(path) if path else DEFAULT_CONFIG
+    with open(path, encoding="utf-8") as handle:
+        cfg = yaml.safe_load(handle)
+    if overrides:
+        cfg = _deep_update(copy.deepcopy(cfg), overrides)
+    return cfg
