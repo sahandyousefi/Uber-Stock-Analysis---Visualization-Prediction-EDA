@@ -1,1 +1,8 @@
 seed: 42
+
+data:
+  ticker: UBER
+  benchmark: QQQ
+  raw_dir: data/raw
+  start: "2019-05-10"
+  end: "2023-12-29"
