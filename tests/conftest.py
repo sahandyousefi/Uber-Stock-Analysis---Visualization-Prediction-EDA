@@ -15,3 +15,8 @@ def _synthetic_ohlcv(n: int, seed: int, start_price: float = 40.0) -> pd.DataFra
     low = np.minimum(open_, close) * (1 - rng.uniform(0, 0.01, n))
     vol = rng.integers(5_000_000, 40_000_000, n)
     return pd.DataFrame({"Open": open_, "High": high, "Low": low, "Close": close, "Volume": vol}, index=idx)
+
+
+@pytest.fixture
+def cfg():
+    return load_config()
