@@ -23,3 +23,11 @@ def validate_prices(df: pd.DataFrame) -> None:
         raise ValueError("prices must be strictly positive")
     if (df["Volume"] < 0).any():
         raise ValueError("volume cannot be negative")
+
+
+def load_prices(path: str | Path) -> pd.DataFrame:
+    df = pd.read_csv(path, parse_dates=["Date"])
+    df = df.sort_values("Date").drop_duplicates("Date").set_index("Date")
+    df.index.name = "Date"
+    validate_prices(df)
+    return df
