@@ -1,0 +1,23 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .config import resolve
+
+OHLC = ["Open", "High", "Low", "Close"]
+REQUIRED = OHLC + ["Volume"]
+
+
+def validate_prices(df: pd.DataFrame) -> None:
+    missing = [col for col in REQUIRED if col not in df.columns]
+    if missing:
+        raise ValueError(f"missing columns: {missing}")
+    if not df.index.is_monotonic_increasing or df.index.has_duplicates:
+        raise ValueError("index must be sorted and unique")
+    if df[REQUIRED].isna().any().any():
+        raise ValueError("price data contains missing values")
+    if (df[OHLC] <= 0).any().any():
+        raise ValueError("prices must be strictly positive")
