@@ -36,3 +36,18 @@ def load_prices(path: str | Path) -> pd.DataFrame:
     df.index.name = "Date"
     validate_prices(df)
     return df
+
+
+def download_prices(ticker: str, start: str, end: str, path: str | Path) -> pd.DataFrame:
+    import yfinance as yf
+
+    end_exclusive = (pd.Timestamp(end) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    raw = yf.Ticker(ticker).history(start=start, end=end_exclusive, auto_adjust=False, actions=True)
+    raw.index = raw.index.tz_localize(None).normalize()
+    out = raw[["Open", "High", "Low", "Close", "Adj Close", "Volume"]].copy()
+    out["Dividends"] = raw.get("Dividends", 0.0)
+    out = out.round({"Open": 2, "High": 2, "Low": 2, "Close": 2, "Adj Close": 4})
+    out.index.name = "Date"
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(path)
+    return out
