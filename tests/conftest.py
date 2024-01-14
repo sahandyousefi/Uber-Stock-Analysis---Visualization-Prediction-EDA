@@ -1,0 +1,17 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from uber_forecast.config import load_config
+
+
+def _synthetic_ohlcv(n: int, seed: int, start_price: float = 40.0) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range("2019-05-10", periods=n, name="Date")
+    ret = rng.normal(0.0004, 0.02, n)
+    close = start_price * np.exp(np.cumsum(ret))
+    open_ = close * np.exp(rng.normal(0, 0.005, n))
+    high = np.maximum(open_, close) * (1 + rng.uniform(0, 0.01, n))
+    low = np.minimum(open_, close) * (1 - rng.uniform(0, 0.01, n))
+    vol = rng.integers(5_000_000, 40_000_000, n)
+    return pd.DataFrame({"Open": open_, "High": high, "Low": low, "Close": close, "Volume": vol}, index=idx)
