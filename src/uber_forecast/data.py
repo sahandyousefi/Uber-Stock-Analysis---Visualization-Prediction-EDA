@@ -23,6 +23,11 @@ def validate_prices(df: pd.DataFrame) -> None:
         raise ValueError("prices must be strictly positive")
     if (df["Volume"] < 0).any():
         raise ValueError("volume cannot be negative")
+    upper = df[["Open", "Close", "Low"]].max(axis=1)
+    lower = df[["Open", "Close", "High"]].min(axis=1)
+    broken = (df["High"] < upper) | (df["Low"] > lower)
+    if broken.any():
+        raise ValueError(f"{int(broken.sum())} rows violate OHLC consistency")
 
 
 def load_prices(path: str | Path) -> pd.DataFrame:
