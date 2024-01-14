@@ -21,3 +21,5 @@ def validate_prices(df: pd.DataFrame) -> None:
         raise ValueError("price data contains missing values")
     if (df[OHLC] <= 0).any().any():
         raise ValueError("prices must be strictly positive")
+    if (df["Volume"] < 0).any():
+        raise ValueError("volume cannot be negative")
