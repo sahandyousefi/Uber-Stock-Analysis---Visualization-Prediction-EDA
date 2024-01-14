@@ -51,3 +51,8 @@ def download_prices(ticker: str, start: str, end: str, path: str | Path) -> pd.D
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(path)
     return out
+
+
+def log_returns(close: pd.Series, dividends: pd.Series | None = None) -> pd.Series:
+    numerator = close if dividends is None else close + dividends.fillna(0.0)
+    return np.log(numerator / close.shift(1)).rename("log_return")
