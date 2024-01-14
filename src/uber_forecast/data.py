@@ -31,6 +31,7 @@ def validate_prices(df: pd.DataFrame) -> None:
 
 
 def load_prices(path: str | Path) -> pd.DataFrame:
+    """Read a daily OHLCV CSV indexed by date."""
     df = pd.read_csv(path, parse_dates=["Date"])
     df = df.sort_values("Date").drop_duplicates("Date").set_index("Date")
     df.index.name = "Date"
