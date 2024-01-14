@@ -12,6 +12,7 @@ REQUIRED = OHLC + ["Volume"]
 
 
 def validate_prices(df: pd.DataFrame) -> None:
+    """Raise ValueError if the frame is not a clean daily OHLCV series."""
     missing = [col for col in REQUIRED if col not in df.columns]
     if missing:
         raise ValueError(f"missing columns: {missing}")
