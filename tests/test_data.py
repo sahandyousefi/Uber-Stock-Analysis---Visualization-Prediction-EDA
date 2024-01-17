@@ -22,3 +22,11 @@ def test_validate_accepts_clean_data(ohlcv):
 def test_validate_rejects_bad_data(ohlcv, mutate, message):
     with pytest.raises(ValueError, match=message):
         validate_prices(mutate(ohlcv))
+
+
+def test_load_prices_roundtrip(tmp_path, ohlcv):
+    path = tmp_path / "prices.csv"
+    ohlcv.to_csv(path)
+    loaded = load_prices(path)
+    assert loaded.index.equals(ohlcv.index)
+    assert np.allclose(loaded["Close"], ohlcv["Close"])
