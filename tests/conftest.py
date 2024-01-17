@@ -20,3 +20,8 @@ def _synthetic_ohlcv(n: int, seed: int, start_price: float = 40.0) -> pd.DataFra
 @pytest.fixture
 def cfg():
     return load_config()
+
+
+@pytest.fixture
+def ohlcv():
+    return _synthetic_ohlcv(600, seed=7)
