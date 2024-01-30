@@ -78,3 +78,8 @@ def load_dataset(cfg: dict) -> pd.DataFrame:
     frame["bench_log_return"] = log_returns(frame["bench_close"], frame["bench_dividend"])
     frame = frame.drop(columns="bench_dividend").iloc[1:]
     return frame
+
+
+def split_by_date(frame: pd.DataFrame, test_start: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    cut = pd.Timestamp(test_start)
+    return frame.loc[frame.index < cut], frame.loc[frame.index >= cut]
