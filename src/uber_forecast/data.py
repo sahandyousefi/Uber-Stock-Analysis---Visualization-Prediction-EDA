@@ -58,3 +58,23 @@ def download_prices(ticker: str, start: str, end: str, path: str | Path) -> pd.D
 def log_returns(close: pd.Series, dividends: pd.Series | None = None) -> pd.Series:
     numerator = close if dividends is None else close + dividends.fillna(0.0)
     return np.log(numerator / close.shift(1)).rename("log_return")
+
+
+def load_dataset(cfg: dict) -> pd.DataFrame:
+    raw_dir = resolve(cfg["data"]["raw_dir"])
+    stock = load_prices(raw_dir / f"{cfg['data']['ticker']}.csv")
+    bench = load_prices(raw_dir / f"{cfg['data']['benchmark']}.csv")
+
+    start, end = cfg["data"]["start"], cfg["data"]["end"]
+    stock = stock.loc[start:end]
+    bench = bench.loc[start:end]
+
+    frame = stock[REQUIRED].rename(columns=str.lower)
+    frame["bench_close"] = bench["Close"]
+    frame["bench_dividend"] = bench.get("Dividends", pd.Series(0.0, index=bench.index))
+    frame = frame.dropna(subset=["bench_close"])
+
+    frame["log_return"] = log_returns(frame["close"])
+    frame["bench_log_return"] = log_returns(frame["bench_close"], frame["bench_dividend"])
+    frame = frame.drop(columns="bench_dividend").iloc[1:]
+    return frame
