@@ -6,3 +6,7 @@ data:
   raw_dir: data/raw
   start: "2019-05-10"
   end: "2023-12-29"
+
+split:
+  tuning_start: "2022-01-01"
+  test_start: "2023-01-01"
