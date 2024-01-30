@@ -38,3 +38,9 @@ def test_log_returns_include_dividends():
     r = log_returns(close, divs)
     assert np.isclose(r.iloc[1], np.log(1.01))
     assert np.isclose(r.iloc[2], np.log(1.01))
+
+
+def test_split_by_date(frame):
+    train, test = split_by_date(frame, "2020-06-01")
+    assert train.index.max() < pd.Timestamp("2020-06-01") <= test.index.min()
+    assert len(train) + len(test) == len(frame)
