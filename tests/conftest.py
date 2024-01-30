@@ -25,3 +25,13 @@ def cfg():
 @pytest.fixture
 def ohlcv():
     return _synthetic_ohlcv(600, seed=7)
+
+
+@pytest.fixture
+def frame(ohlcv):
+    bench = _synthetic_ohlcv(len(ohlcv), seed=11, start_price=180.0)
+    out = ohlcv.rename(columns=str.lower)
+    out["bench_close"] = bench["Close"].to_numpy()
+    out["log_return"] = np.log(out["close"]).diff()
+    out["bench_log_return"] = np.log(out["bench_close"]).diff()
+    return out.iloc[1:]
