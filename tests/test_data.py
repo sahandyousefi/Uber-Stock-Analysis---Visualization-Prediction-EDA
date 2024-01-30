@@ -30,3 +30,11 @@ def test_load_prices_roundtrip(tmp_path, ohlcv):
     loaded = load_prices(path)
     assert loaded.index.equals(ohlcv.index)
     assert np.allclose(loaded["Close"], ohlcv["Close"])
+
+
+def test_log_returns_include_dividends():
+    close = pd.Series([100.0, 100.0, 101.0])
+    divs = pd.Series([0.0, 1.0, 0.0])
+    r = log_returns(close, divs)
+    assert np.isclose(r.iloc[1], np.log(1.01))
+    assert np.isclose(r.iloc[2], np.log(1.01))
