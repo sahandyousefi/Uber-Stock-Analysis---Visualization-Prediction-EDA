@@ -20,6 +20,7 @@ def _deep_update(base: dict, updates: dict) -> dict:
 
 
 def load_config(path: str | Path | None = None, overrides: dict | None = None) -> dict[str, Any]:
+    """Read a YAML config and apply optional nested overrides."""
     path = Path(path) if path else DEFAULT_CONFIG
     with open(path, encoding="utf-8") as handle:
         cfg = yaml.safe_load(handle)
