@@ -44,3 +44,11 @@ def test_split_by_date(frame):
     train, test = split_by_date(frame, "2020-06-01")
     assert train.index.max() < pd.Timestamp("2020-06-01") <= test.index.min()
     assert len(train) + len(test) == len(frame)
+
+
+def test_bundled_dataset_is_aligned(cfg):
+    data = load_dataset(cfg)
+    assert data.index.is_monotonic_increasing
+    assert data[["close", "bench_close", "log_return", "bench_log_return"]].notna().all().all()
+    assert data.index.min() > pd.Timestamp(cfg["data"]["start"])
+    assert data.index.max() <= pd.Timestamp(cfg["data"]["end"])
