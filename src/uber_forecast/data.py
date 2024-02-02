@@ -1,3 +1,5 @@
+"""Loading, validation and alignment of daily price data."""
+
 from __future__ import annotations
 
 from pathlib import Path
