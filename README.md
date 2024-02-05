@@ -8,3 +8,5 @@ An end-to-end study of Uber Technologies (NYSE: UBER) daily prices from the May 
 |:--|:--|--:|
 | `data/raw/UBER.csv` | Date, Open, High, Low, Close, Adj Close, Volume | 1,169 |
 | `data/raw/QQQ.csv` | Date, Open, High, Low, Close, Dividends, Volume | 1,169 |
+
+Daily bars from 10 May 2019 (UBER's first trading day) to 29 December 2023. UBER paid no dividends and had no splits in this window. QQQ (Invesco Nasdaq-100 ETF) is the market benchmark; its returns include dividends. Every file is validated on load for missing values, duplicate dates, non-positive prices and OHLC consistency. The data can be refreshed or extended with `uber-forecast download --end YYYY-MM-DD` (requires `yfinance`).
