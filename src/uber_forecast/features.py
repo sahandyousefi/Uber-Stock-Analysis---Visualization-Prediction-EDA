@@ -22,3 +22,10 @@ def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9) -> p
     out = out.div(close, axis=0)
     out.iloc[: slow - 1] = np.nan
     return out
+
+
+def bollinger_percent_b(close: pd.Series, window: int = 20, n_std: float = 2.0) -> pd.Series:
+    mid = close.rolling(window).mean()
+    std = close.rolling(window).std()
+    lower, upper = mid - n_std * std, mid + n_std * std
+    return (close - lower) / (upper - lower)
