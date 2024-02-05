@@ -1,3 +1,5 @@
+"""Configuration loading and project paths."""
+
 from __future__ import annotations
 
 import copy
