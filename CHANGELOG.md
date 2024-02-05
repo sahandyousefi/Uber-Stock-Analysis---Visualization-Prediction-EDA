@@ -1,0 +1,9 @@
+# Changelog
+
+All notable changes to this project are documented here. The project follows semantic versioning.
+
+## 0.1.0
+
+- Repository restructured as a Python package; the 2022 notebook moved to `notebooks/archive`.
+- UBER and QQQ daily data from May 2019 to December 2023 with validation on load.
+- YAML configuration.
