@@ -13,3 +13,12 @@ def rsi(close: pd.Series, window: int = 14) -> pd.Series:
     rs = gain / loss.replace(0.0, np.nan)
     out = 100.0 - 100.0 / (1.0 + rs)
     return out.where(loss != 0.0, 100.0).where(gain.notna())
+
+
+def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9) -> pd.DataFrame:
+    line = close.ewm(span=fast, adjust=False).mean() - close.ewm(span=slow, adjust=False).mean()
+    sig = line.ewm(span=signal, adjust=False).mean()
+    out = pd.DataFrame({"macd": line, "macd_signal": sig, "macd_hist": line - sig})
+    out = out.div(close, axis=0)
+    out.iloc[: slow - 1] = np.nan
+    return out
