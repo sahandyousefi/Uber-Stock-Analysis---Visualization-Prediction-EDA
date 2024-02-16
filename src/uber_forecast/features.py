@@ -52,3 +52,17 @@ def rolling_beta(asset: pd.Series, bench: pd.Series, window: int = 63) -> pd.Ser
 def parkinson_volatility(high: pd.Series, low: pd.Series, window: int = 21) -> pd.Series:
     hl = np.log(high / low) ** 2
     return np.sqrt(hl.rolling(window).mean() / (4.0 * np.log(2.0)))
+
+
+def calendar_features(index: pd.DatetimeIndex) -> pd.DataFrame:
+    dow = index.dayofweek.to_numpy()
+    month = index.month.to_numpy()
+    return pd.DataFrame(
+        {
+            "dow_sin": np.sin(2 * np.pi * dow / 5),
+            "dow_cos": np.cos(2 * np.pi * dow / 5),
+            "month_sin": np.sin(2 * np.pi * (month - 1) / 12),
+            "month_cos": np.cos(2 * np.pi * (month - 1) / 12),
+        },
+        index=index,
+    )
