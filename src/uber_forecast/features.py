@@ -41,3 +41,9 @@ def average_true_range(high: pd.Series, low: pd.Series, close: pd.Series, window
     prev = close.shift(1)
     tr = pd.concat([high - low, (high - prev).abs(), (low - prev).abs()], axis=1).max(axis=1)
     return tr.ewm(alpha=1.0 / window, adjust=False, min_periods=window).mean()
+
+
+def rolling_beta(asset: pd.Series, bench: pd.Series, window: int = 63) -> pd.Series:
+    cov = asset.rolling(window).cov(bench)
+    var = bench.rolling(window).var()
+    return cov / var
