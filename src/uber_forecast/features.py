@@ -66,3 +66,24 @@ def calendar_features(index: pd.DatetimeIndex) -> pd.DataFrame:
         },
         index=index,
     )
+
+
+def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    fcfg = cfg["features"]
+    ret = frame["log_return"]
+    bench = frame["bench_log_return"]
+    close = frame["close"]
+    feats: dict[str, pd.Series] = {}
+
+    for lag in fcfg["return_lags"]:
+        feats[f"ret_lag_{lag}"] = ret.shift(lag - 1)
+        feats[f"bench_ret_lag_{lag}"] = bench.shift(lag - 1)
+
+    for w in fcfg["windows"]:
+        feats[f"ret_mean_{w}"] = ret.rolling(w).mean()
+        feats[f"ret_std_{w}"] = ret.rolling(w).std()
+        feats[f"bench_ret_mean_{w}"] = bench.rolling(w).mean()
+
+
+    out = pd.DataFrame(feats, index=frame.index)
+    return out.replace([np.inf, -np.inf], np.nan)
