@@ -43,6 +43,7 @@ def load_prices(path: str | Path) -> pd.DataFrame:
 
 
 def download_prices(ticker: str, start: str, end: str, path: str | Path) -> pd.DataFrame:
+    """Download daily prices from Yahoo Finance and store them in the raw format."""
     import yfinance as yf
 
     end_exclusive = (pd.Timestamp(end) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
