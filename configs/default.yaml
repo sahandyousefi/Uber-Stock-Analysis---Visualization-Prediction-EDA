@@ -10,3 +10,9 @@ data:
 split:
   tuning_start: "2022-01-01"
   test_start: "2023-01-01"
+
+features:
+  return_lags: [1, 2, 3, 5, 10]
+  windows: [5, 10, 21, 63]
+  sma_windows: [10, 50, 200]
+  beta_window: 63
