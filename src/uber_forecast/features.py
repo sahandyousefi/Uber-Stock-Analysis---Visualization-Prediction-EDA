@@ -1,3 +1,9 @@
+"""Feature engineering for next-day return forecasting.
+
+Every feature on date t uses information available at the close of t only,
+and the target on row t is the log return realised on the next trading day.
+"""
+
 from __future__ import annotations
 
 import numpy as np
