@@ -47,3 +47,8 @@ def rolling_beta(asset: pd.Series, bench: pd.Series, window: int = 63) -> pd.Ser
     cov = asset.rolling(window).cov(bench)
     var = bench.rolling(window).var()
     return cov / var
+
+
+def parkinson_volatility(high: pd.Series, low: pd.Series, window: int = 21) -> pd.Series:
+    hl = np.log(high / low) ** 2
+    return np.sqrt(hl.rolling(window).mean() / (4.0 * np.log(2.0)))
