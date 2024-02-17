@@ -22,3 +22,8 @@ def test_rsi_extremes():
     assert np.isclose(rsi(up).iloc[-1], 100.0)
     down = pd.Series(np.arange(40.0, 1.0, -1.0))
     assert np.isclose(rsi(down).iloc[-1], 0.0)
+
+
+def test_atr_is_positive(ohlcv):
+    atr = average_true_range(ohlcv["High"], ohlcv["Low"], ohlcv["Close"]).dropna()
+    assert (atr > 0).all()
