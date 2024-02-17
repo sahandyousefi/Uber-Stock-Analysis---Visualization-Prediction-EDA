@@ -15,3 +15,10 @@ from uber_forecast.features import (
 def test_rsi_bounds(ohlcv):
     values = rsi(ohlcv["Close"]).dropna()
     assert values.between(0, 100).all()
+
+
+def test_rsi_extremes():
+    up = pd.Series(np.arange(1.0, 40.0))
+    assert np.isclose(rsi(up).iloc[-1], 100.0)
+    down = pd.Series(np.arange(40.0, 1.0, -1.0))
+    assert np.isclose(rsi(down).iloc[-1], 0.0)
