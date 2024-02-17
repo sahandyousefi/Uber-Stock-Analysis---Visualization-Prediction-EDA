@@ -84,6 +84,10 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
         feats[f"ret_std_{w}"] = ret.rolling(w).std()
         feats[f"bench_ret_mean_{w}"] = bench.rolling(w).mean()
 
+    feats["ret_skew_63"] = ret.rolling(63).skew()
+    feats["vol_ratio_5_63"] = feats["ret_std_5"] / feats["ret_std_63"]
+    feats["parkinson_vol_21"] = parkinson_volatility(frame["high"], frame["low"], 21)
+
 
     out = pd.DataFrame(feats, index=frame.index)
     return out.replace([np.inf, -np.inf], np.nan)
