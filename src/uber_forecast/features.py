@@ -88,6 +88,9 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     feats["vol_ratio_5_63"] = feats["ret_std_5"] / feats["ret_std_63"]
     feats["parkinson_vol_21"] = parkinson_volatility(frame["high"], frame["low"], 21)
 
+    for w in fcfg["sma_windows"]:
+        feats[f"close_to_sma_{w}"] = close / close.rolling(w).mean() - 1.0
+
 
     out = pd.DataFrame(feats, index=frame.index)
     return out.replace([np.inf, -np.inf], np.nan)
