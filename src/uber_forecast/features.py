@@ -13,6 +13,7 @@ TARGET = "target"
 
 
 def rsi(close: pd.Series, window: int = 14) -> pd.Series:
+    """Relative Strength Index with Wilder smoothing."""
     delta = close.diff()
     gain = delta.clip(lower=0.0).ewm(alpha=1.0 / window, adjust=False, min_periods=window).mean()
     loss = (-delta.clip(upper=0.0)).ewm(alpha=1.0 / window, adjust=False, min_periods=window).mean()
