@@ -91,6 +91,11 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     for w in fcfg["sma_windows"]:
         feats[f"close_to_sma_{w}"] = close / close.rolling(w).mean() - 1.0
 
+    feats["rsi_14"] = rsi(close, 14) / 100.0
+    feats.update({k: v for k, v in macd(close).items()})
+    feats["bb_percent_b"] = bollinger_percent_b(close)
+    feats["atr_14_pct"] = average_true_range(frame["high"], frame["low"], close) / close
+
 
     out = pd.DataFrame(feats, index=frame.index)
     return out.replace([np.inf, -np.inf], np.nan)
