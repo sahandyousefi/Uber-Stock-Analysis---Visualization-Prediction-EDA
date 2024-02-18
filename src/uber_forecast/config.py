@@ -32,5 +32,6 @@ def load_config(path: str | Path | None = None, overrides: dict | None = None) -
 
 
 def resolve(path: str | Path) -> Path:
+    """Resolve a config path relative to the project root."""
     path = Path(path)
     return path if path.is_absolute() else PROJECT_ROOT / path
