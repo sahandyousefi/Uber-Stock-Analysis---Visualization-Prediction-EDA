@@ -96,6 +96,10 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     feats["bb_percent_b"] = bollinger_percent_b(close)
     feats["atr_14_pct"] = average_true_range(frame["high"], frame["low"], close) / close
 
+    feats["intraday_range"] = (frame["high"] - frame["low"]) / close
+    feats["close_open_ret"] = np.log(close / frame["open"])
+    feats["gap_ret"] = np.log(frame["open"] / close.shift(1))
+
 
     out = pd.DataFrame(feats, index=frame.index)
     return out.replace([np.inf, -np.inf], np.nan)
