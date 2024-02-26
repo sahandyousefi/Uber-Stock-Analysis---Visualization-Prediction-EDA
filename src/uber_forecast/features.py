@@ -105,6 +105,9 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     feats["volume_change"] = log_vol.diff()
     feats["volume_z_21"] = (log_vol - log_vol.rolling(21).mean()) / log_vol.rolling(21).std()
 
+    feats["beta_qqq"] = rolling_beta(ret, bench, fcfg["beta_window"])
+    feats["corr_qqq"] = ret.rolling(fcfg["beta_window"]).corr(bench)
+    feats["excess_ret_21"] = (ret - feats["beta_qqq"] * bench).rolling(21).sum()
 
     out = pd.DataFrame(feats, index=frame.index)
     return out.replace([np.inf, -np.inf], np.nan)
