@@ -101,6 +101,10 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     feats["close_open_ret"] = np.log(close / frame["open"])
     feats["gap_ret"] = np.log(frame["open"] / close.shift(1))
 
+    log_vol = np.log(frame["volume"].replace(0, np.nan))
+    feats["volume_change"] = log_vol.diff()
+    feats["volume_z_21"] = (log_vol - log_vol.rolling(21).mean()) / log_vol.rolling(21).std()
+
 
     out = pd.DataFrame(feats, index=frame.index)
     return out.replace([np.inf, -np.inf], np.nan)
