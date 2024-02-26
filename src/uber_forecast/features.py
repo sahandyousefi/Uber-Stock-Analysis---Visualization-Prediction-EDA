@@ -110,4 +110,5 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     feats["excess_ret_21"] = (ret - feats["beta_qqq"] * bench).rolling(21).sum()
 
     out = pd.DataFrame(feats, index=frame.index)
+    out = out.join(calendar_features(frame.index))
     return out.replace([np.inf, -np.inf], np.nan)
