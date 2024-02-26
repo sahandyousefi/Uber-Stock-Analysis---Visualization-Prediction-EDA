@@ -112,3 +112,9 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     out = pd.DataFrame(feats, index=frame.index)
     out = out.join(calendar_features(frame.index))
     return out.replace([np.inf, -np.inf], np.nan)
+
+
+def make_supervised(frame: pd.DataFrame, features: pd.DataFrame) -> pd.DataFrame:
+    data = features.copy()
+    data[TARGET] = frame["log_return"].shift(-1)
+    return data.dropna()
