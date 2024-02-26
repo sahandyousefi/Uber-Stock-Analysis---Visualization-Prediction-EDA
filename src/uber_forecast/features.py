@@ -118,3 +118,7 @@ def make_supervised(frame: pd.DataFrame, features: pd.DataFrame) -> pd.DataFrame
     data = features.copy()
     data[TARGET] = frame["log_return"].shift(-1)
     return data.dropna()
+
+
+def feature_columns(data: pd.DataFrame) -> list[str]:
+    return [c for c in data.columns if c != TARGET]
