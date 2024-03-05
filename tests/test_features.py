@@ -39,3 +39,11 @@ def test_rolling_beta_recovers_true_beta():
     bench = pd.Series(rng.normal(0, 0.01, 500))
     asset = 1.7 * bench + pd.Series(rng.normal(0, 0.001, 500))
     assert np.isclose(rolling_beta(asset, bench, 100).iloc[-1], 1.7, atol=0.05)
+
+
+def test_target_is_next_day_return(frame, cfg):
+    data = make_supervised(frame, build_features(frame, cfg))
+    t = data.index[10]
+    nxt = frame.index[frame.index.get_loc(t) + 1]
+    assert np.isclose(data.loc[t, TARGET], frame.loc[nxt, "log_return"])
+    assert data.notna().all().all()
