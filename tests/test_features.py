@@ -27,3 +27,8 @@ def test_rsi_extremes():
 def test_atr_is_positive(ohlcv):
     atr = average_true_range(ohlcv["High"], ohlcv["Low"], ohlcv["Close"]).dropna()
     assert (atr > 0).all()
+
+
+def test_percent_b_at_mean_is_half():
+    close = pd.Series(np.r_[np.tile([1.0, 2.0], 10), 1.5])
+    assert np.isclose(bollinger_percent_b(close, window=21).iloc[-1], 0.5, atol=0.05)
