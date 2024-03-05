@@ -32,3 +32,10 @@ def test_atr_is_positive(ohlcv):
 def test_percent_b_at_mean_is_half():
     close = pd.Series(np.r_[np.tile([1.0, 2.0], 10), 1.5])
     assert np.isclose(bollinger_percent_b(close, window=21).iloc[-1], 0.5, atol=0.05)
+
+
+def test_rolling_beta_recovers_true_beta():
+    rng = np.random.default_rng(0)
+    bench = pd.Series(rng.normal(0, 0.01, 500))
+    asset = 1.7 * bench + pd.Series(rng.normal(0, 0.001, 500))
+    assert np.isclose(rolling_beta(asset, bench, 100).iloc[-1], 1.7, atol=0.05)
