@@ -47,3 +47,18 @@ def test_target_is_next_day_return(frame, cfg):
     nxt = frame.index[frame.index.get_loc(t) + 1]
     assert np.isclose(data.loc[t, TARGET], frame.loc[nxt, "log_return"])
     assert data.notna().all().all()
+
+
+def test_features_do_not_look_ahead(frame, cfg):
+    """Changing prices after date t must not change any feature on or before t."""
+    base = build_features(frame, cfg)
+    cut = frame.index[400]
+    shocked = frame.copy()
+    after = shocked.index > cut
+    for col in ["open", "high", "low", "close", "bench_close"]:
+        shocked.loc[after, col] *= 1.5
+    shocked.loc[after, "volume"] *= 3
+    shocked.loc[after, "log_return"] = np.log(shocked["close"]).diff()[after]
+    shocked.loc[after, "bench_log_return"] = np.log(shocked["bench_close"]).diff()[after]
+    changed = build_features(shocked, cfg)
+    pd.testing.assert_frame_equal(base.loc[:cut], changed.loc[:cut])
