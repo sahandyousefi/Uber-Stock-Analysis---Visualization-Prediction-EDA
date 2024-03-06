@@ -70,6 +70,7 @@ def calendar_features(index: pd.DatetimeIndex) -> pd.DataFrame:
 
 
 def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Build the feature matrix from an aligned price frame."""
     fcfg = cfg["features"]
     ret = frame["log_return"]
     bench = frame["bench_log_return"]
