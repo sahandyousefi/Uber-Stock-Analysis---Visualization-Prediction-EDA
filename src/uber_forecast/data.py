@@ -59,6 +59,7 @@ def download_prices(ticker: str, start: str, end: str, path: str | Path) -> pd.D
 
 
 def log_returns(close: pd.Series, dividends: pd.Series | None = None) -> pd.Series:
+    """Daily log returns, including cash dividends when provided."""
     numerator = close if dividends is None else close + dividends.fillna(0.0)
     return np.log(numerator / close.shift(1)).rename("log_return")
 
