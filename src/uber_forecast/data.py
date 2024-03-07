@@ -65,6 +65,7 @@ def log_returns(close: pd.Series, dividends: pd.Series | None = None) -> pd.Seri
 
 
 def load_dataset(cfg: dict) -> pd.DataFrame:
+    """Load the target stock and its benchmark on a common trading calendar."""
     raw_dir = resolve(cfg["data"]["raw_dir"])
     stock = load_prices(raw_dir / f"{cfg['data']['ticker']}.csv")
     bench = load_prices(raw_dir / f"{cfg['data']['benchmark']}.csv")
