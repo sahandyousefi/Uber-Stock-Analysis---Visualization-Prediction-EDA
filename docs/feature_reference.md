@@ -34,3 +34,13 @@ All 46 features produced by `uber_forecast.features.build_features`. Each value 
 | `macd`, `macd_signal`, `macd_hist` | EMA(12) - EMA(26) of the close, its EMA(9) signal and their difference, all divided by the close |
 | `bb_percent_b` | `(C - lower) / (upper - lower)` for 20-day Bollinger bands at two standard deviations |
 | `atr_14_pct` | 14-day Average True Range divided by the close |
+
+## Intraday and volume
+
+| Feature | Definition |
+|:--|:--|
+| `intraday_range` | `(H - L) / C` |
+| `close_open_ret` | `ln(C / O)` |
+| `gap_ret` | `ln(O / C(t-1))`, the overnight gap |
+| `volume_change` | `ln V(t) - ln V(t-1)` |
+| `volume_z_21` | z-score of `ln V` against its 21-day mean and standard deviation |
