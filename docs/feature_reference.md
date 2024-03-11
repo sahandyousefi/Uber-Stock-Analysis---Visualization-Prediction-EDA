@@ -25,3 +25,12 @@ All 46 features produced by `uber_forecast.features.build_features`. Each value 
 | Feature | Definition |
 |:--|:--|
 | `close_to_sma_w`, w in 10, 50, 200 | `C / SMA_w(C) - 1` |
+
+## Technical indicators
+
+| Feature | Definition |
+|:--|:--|
+| `rsi_14` | Relative Strength Index with Wilder smoothing over 14 days, scaled to 0 to 1 |
+| `macd`, `macd_signal`, `macd_hist` | EMA(12) - EMA(26) of the close, its EMA(9) signal and their difference, all divided by the close |
+| `bb_percent_b` | `(C - lower) / (upper - lower)` for 20-day Bollinger bands at two standard deviations |
+| `atr_14_pct` | 14-day Average True Range divided by the close |
