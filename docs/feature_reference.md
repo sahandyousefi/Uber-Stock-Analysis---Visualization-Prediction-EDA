@@ -44,3 +44,11 @@ All 46 features produced by `uber_forecast.features.build_features`. Each value 
 | `gap_ret` | `ln(O / C(t-1))`, the overnight gap |
 | `volume_change` | `ln V(t) - ln V(t-1)` |
 | `volume_z_21` | z-score of `ln V` against its 21-day mean and standard deviation |
+
+## Market exposure
+
+| Feature | Definition |
+|:--|:--|
+| `beta_qqq` | `cov(r, m) / var(m)` over 63 days |
+| `corr_qqq` | Correlation of `r` and `m` over 63 days |
+| `excess_ret_21` | 21-day sum of `r - beta_qqq * m` |
