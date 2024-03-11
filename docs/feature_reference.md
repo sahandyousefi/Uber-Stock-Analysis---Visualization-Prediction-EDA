@@ -19,3 +19,9 @@ All 46 features produced by `uber_forecast.features.build_features`. Each value 
 | `ret_skew_63` | Sample skewness of `r` over 63 days |
 | `vol_ratio_5_63` | `ret_std_5 / ret_std_63`, short-term against long-term volatility |
 | `parkinson_vol_21` | `sqrt(mean(ln(H / L)^2) / (4 ln 2))` over 21 days |
+
+## Trend
+
+| Feature | Definition |
+|:--|:--|
+| `close_to_sma_w`, w in 10, 50, 200 | `C / SMA_w(C) - 1` |
