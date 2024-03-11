@@ -59,3 +59,7 @@ All 46 features produced by `uber_forecast.features.build_features`. Each value 
 |:--|:--|
 | `dow_sin`, `dow_cos` | `sin` and `cos` of `2 pi weekday / 5` |
 | `month_sin`, `month_cos` | `sin` and `cos` of `2 pi (month - 1) / 12` |
+
+## Target
+
+`target` on row t is `r(t + 1)`, the log return of the next trading day. Rows with any missing feature, which come from the 200-day moving average warm-up, and the final row without a next-day return are dropped by `make_supervised`.
