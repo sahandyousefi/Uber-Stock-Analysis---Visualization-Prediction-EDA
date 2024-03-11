@@ -8,3 +8,14 @@ All 46 features produced by `uber_forecast.features.build_features`. Each value 
 |:--|:--|
 | `ret_lag_k`, k in 1, 2, 3, 5, 10 | `r(t - k + 1)`; `ret_lag_1` is today's return |
 | `bench_ret_lag_k`, k in 1, 2, 3, 5, 10 | `m(t - k + 1)` |
+
+## Rolling return statistics
+
+| Feature | Definition |
+|:--|:--|
+| `ret_mean_w`, w in 5, 10, 21, 63 | Mean of `r` over the last w days |
+| `ret_std_w`, w in 5, 10, 21, 63 | Standard deviation of `r` over the last w days |
+| `bench_ret_mean_w`, w in 5, 10, 21, 63 | Mean of `m` over the last w days |
+| `ret_skew_63` | Sample skewness of `r` over 63 days |
+| `vol_ratio_5_63` | `ret_std_5 / ret_std_63`, short-term against long-term volatility |
+| `parkinson_vol_21` | `sqrt(mean(ln(H / L)^2) / (4 ln 2))` over 21 days |
