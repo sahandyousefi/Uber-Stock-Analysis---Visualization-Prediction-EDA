@@ -52,3 +52,10 @@ All 46 features produced by `uber_forecast.features.build_features`. Each value 
 | `beta_qqq` | `cov(r, m) / var(m)` over 63 days |
 | `corr_qqq` | Correlation of `r` and `m` over 63 days |
 | `excess_ret_21` | 21-day sum of `r - beta_qqq * m` |
+
+## Calendar
+
+| Feature | Definition |
+|:--|:--|
+| `dow_sin`, `dow_cos` | `sin` and `cos` of `2 pi weekday / 5` |
+| `month_sin`, `month_cos` | `sin` and `cos` of `2 pi (month - 1) / 12` |
