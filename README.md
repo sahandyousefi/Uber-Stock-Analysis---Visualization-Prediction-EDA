@@ -12,3 +12,7 @@ An end-to-end study of Uber Technologies (NYSE: UBER) daily prices from the May 
 Daily bars from 10 May 2019 (UBER's first trading day) to 29 December 2023. UBER paid no dividends and had no splits in this window. QQQ (Invesco Nasdaq-100 ETF) is the market benchmark; its returns include dividends. Every file is validated on load for missing values, duplicate dates, non-positive prices and OHLC consistency. The data can be refreshed or extended with `uber-forecast download --end YYYY-MM-DD` (requires `yfinance`).
 
 ## Methodology
+
+### 1. Problem definition
+
+The target on day t is the next-day log return, `r(t+1) = ln(Close(t+1) / Close(t))`. Price forecasts are recovered as `Close(t) * exp(forecast)`. Working with returns makes the series stationary, makes errors comparable across price levels and turns the random walk into a simple zero-return benchmark.
