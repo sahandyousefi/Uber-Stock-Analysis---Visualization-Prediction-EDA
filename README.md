@@ -20,3 +20,12 @@ The target on day t is the next-day log return, `r(t+1) = ln(Close(t+1) / Close(
 ### 3. Features
 
 Forty-six features, all computed from data available at the close of day t:
+
+- **Returns and momentum:** lagged UBER and QQQ log returns (1, 2, 3, 5, 10 days), rolling means over 5 to 63 days, distance to the 10, 50 and 200 day moving averages.
+- **Volatility:** rolling standard deviations, a short to long volatility ratio, Parkinson range volatility, ATR, intraday range, 63-day skewness.
+- **Technical indicators:** RSI (Wilder), MACD line, signal and histogram scaled by price, Bollinger %B.
+- **Microstructure:** overnight gap, open to close return, log volume change and volume z-score.
+- **Market exposure:** rolling 63-day beta and correlation to QQQ and 21-day market-adjusted excess return.
+- **Calendar:** sine and cosine encodings of weekday and month.
+
+A dedicated test perturbs all prices after a date t and checks that no feature on or before t changes. Exact definitions are listed in [docs/feature_reference.md](docs/feature_reference.md).
