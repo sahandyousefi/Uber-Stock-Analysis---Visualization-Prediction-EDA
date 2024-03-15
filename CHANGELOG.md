@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 0.2.0
+
+- Feature engineering: lagged returns, rolling statistics, technical indicators, volume, market beta and calendar features.
+- Tests that guard against look-ahead in features.
+
 ## 0.1.0
 
 - Repository restructured as a Python package; the 2022 notebook moved to `notebooks/archive`.

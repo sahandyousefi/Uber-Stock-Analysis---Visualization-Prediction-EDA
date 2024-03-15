@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uber-forecast"
-version = "0.1.0"
+version = "0.2.0"
 description = "Time-series analysis, forecasting and backtesting of Uber (UBER) daily stock prices"
 readme = "README.md"
 requires-python = ">=3.10"
