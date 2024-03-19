@@ -70,3 +70,15 @@ def return_summary(returns: pd.Series, periods: int = 252) -> pd.Series:
             "jarque_bera_p": jb_p,
         }
     )
+
+
+def residual_diagnostics(returns: pd.Series) -> pd.DataFrame:
+    r = returns.dropna()
+    rows = []
+    for name, x in {"returns": r, "squared_returns": r**2}.items():
+        lb = ljung_box(x)
+        for lag, row in lb.iterrows():
+            rows.append({"series": name, "test": f"Ljung-Box({lag})", "statistic": row["statistic"], "p_value": row["p_value"]})
+    arch = arch_lm_test(r)
+    rows.append({"series": "returns", "test": "ARCH-LM(10)", "statistic": arch["statistic"], "p_value": arch["p_value"]})
+    return pd.DataFrame(rows)
