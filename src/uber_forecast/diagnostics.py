@@ -20,3 +20,21 @@ def kpss_test(series: pd.Series) -> dict:
         warnings.simplefilter("ignore")
         stat, pvalue, lags, crit = kpss(series.dropna(), regression="c", nlags="auto")
     return {"test": "KPSS", "statistic": stat, "p_value": pvalue, "lags": lags, "crit_5pct": crit["5%"]}
+
+
+def stationarity_table(series: dict[str, pd.Series]) -> pd.DataFrame:
+    rows = []
+    for name, s in series.items():
+        adf, kp = adf_test(s), kpss_test(s)
+        verdict = "stationary" if adf["p_value"] < 0.05 and kp["p_value"] > 0.05 else "non-stationary"
+        rows.append(
+            {
+                "series": name,
+                "adf_stat": adf["statistic"],
+                "adf_p": adf["p_value"],
+                "kpss_stat": kp["statistic"],
+                "kpss_p": kp["p_value"],
+                "verdict": verdict,
+            }
+        )
+    return pd.DataFrame(rows).set_index("series")
