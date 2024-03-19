@@ -45,6 +45,7 @@ def average_true_range(high: pd.Series, low: pd.Series, close: pd.Series, window
 
 
 def rolling_beta(asset: pd.Series, bench: pd.Series, window: int = 63) -> pd.Series:
+    """Rolling OLS beta of asset returns on benchmark returns."""
     cov = asset.rolling(window).cov(bench)
     var = bench.rolling(window).var()
     return cov / var
