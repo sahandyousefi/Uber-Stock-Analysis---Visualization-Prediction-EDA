@@ -32,6 +32,7 @@ def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9) -> p
 
 
 def bollinger_percent_b(close: pd.Series, window: int = 20, n_std: float = 2.0) -> pd.Series:
+    """Position of the close inside the Bollinger band (0 = lower, 1 = upper)."""
     mid = close.rolling(window).mean()
     std = close.rolling(window).std()
     lower, upper = mid - n_std * std, mid + n_std * std
