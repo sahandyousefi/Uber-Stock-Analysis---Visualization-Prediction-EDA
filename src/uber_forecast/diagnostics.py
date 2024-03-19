@@ -38,3 +38,9 @@ def stationarity_table(series: dict[str, pd.Series]) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows).set_index("series")
+
+
+def ljung_box(series: pd.Series, lags: tuple[int, ...] = (5, 10, 21)) -> pd.DataFrame:
+    out = acorr_ljungbox(series.dropna(), lags=list(lags))
+    out.index.name = "lag"
+    return out.rename(columns={"lb_stat": "statistic", "lb_pvalue": "p_value"})
