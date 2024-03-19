@@ -44,3 +44,9 @@ def ljung_box(series: pd.Series, lags: tuple[int, ...] = (5, 10, 21)) -> pd.Data
     out = acorr_ljungbox(series.dropna(), lags=list(lags))
     out.index.name = "lag"
     return out.rename(columns={"lb_stat": "statistic", "lb_pvalue": "p_value"})
+
+
+def arch_lm_test(series: pd.Series, lags: int = 10) -> dict:
+    x = series.dropna()
+    lm, lm_p, f, f_p = het_arch(x - x.mean(), nlags=lags)
+    return {"test": "ARCH-LM", "lags": lags, "statistic": lm, "p_value": lm_p}
