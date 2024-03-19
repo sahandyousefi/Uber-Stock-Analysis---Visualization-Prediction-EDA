@@ -50,3 +50,23 @@ def arch_lm_test(series: pd.Series, lags: int = 10) -> dict:
     x = series.dropna()
     lm, lm_p, f, f_p = het_arch(x - x.mean(), nlags=lags)
     return {"test": "ARCH-LM", "lags": lags, "statistic": lm, "p_value": lm_p}
+
+
+def return_summary(returns: pd.Series, periods: int = 252) -> pd.Series:
+    r = returns.dropna()
+    jb_stat, jb_p = stats.jarque_bera(r)
+    return pd.Series(
+        {
+            "observations": len(r),
+            "mean_daily": r.mean(),
+            "std_daily": r.std(),
+            "annualised_return": r.mean() * periods,
+            "annualised_volatility": r.std() * np.sqrt(periods),
+            "skewness": stats.skew(r),
+            "excess_kurtosis": stats.kurtosis(r),
+            "min": r.min(),
+            "max": r.max(),
+            "jarque_bera": jb_stat,
+            "jarque_bera_p": jb_p,
+        }
+    )
