@@ -87,3 +87,7 @@ def residual_diagnostics(returns: pd.Series) -> pd.DataFrame:
 def stl_decompose(series: pd.Series, period: int = 21, robust: bool = True) -> pd.DataFrame:
     res = STL(series.dropna(), period=period, robust=robust).fit()
     return pd.DataFrame({"observed": res.observed, "trend": res.trend, "seasonal": res.seasonal, "resid": res.resid})
+
+
+def drawdown(close: pd.Series) -> pd.Series:
+    return close / close.cummax() - 1.0
