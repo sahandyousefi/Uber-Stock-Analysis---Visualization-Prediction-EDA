@@ -23,6 +23,7 @@ def rsi(close: pd.Series, window: int = 14) -> pd.Series:
 
 
 def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9) -> pd.DataFrame:
+    """MACD line, signal line and histogram, scaled by price."""
     line = close.ewm(span=fast, adjust=False).mean() - close.ewm(span=slow, adjust=False).mean()
     sig = line.ewm(span=signal, adjust=False).mean()
     out = pd.DataFrame({"macd": line, "macd_signal": sig, "macd_hist": line - sig})
