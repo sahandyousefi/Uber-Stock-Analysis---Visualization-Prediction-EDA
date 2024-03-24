@@ -14,3 +14,13 @@ def test_stationarity_verdicts():
     table = diag.stationarity_table({"noise": noise, "walk": walk})
     assert table.loc["noise", "verdict"] == "stationary"
     assert table.loc["walk", "verdict"] == "non-stationary"
+
+
+def test_ljung_box_detects_autocorrelation():
+    rng = np.random.default_rng(1)
+    e = rng.normal(size=1000)
+    ar = pd.Series(np.zeros(1000))
+    for t in range(1, 1000):
+        ar[t] = 0.6 * ar[t - 1] + e[t]
+    assert diag.ljung_box(ar, lags=(5,))["p_value"].iloc[0] < 0.01
+    assert diag.ljung_box(_white_noise(), lags=(5,))["p_value"].iloc[0] > 0.01
