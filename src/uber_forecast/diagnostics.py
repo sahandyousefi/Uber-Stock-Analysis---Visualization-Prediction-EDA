@@ -23,6 +23,7 @@ def kpss_test(series: pd.Series) -> dict:
 
 
 def stationarity_table(series: dict[str, pd.Series]) -> pd.DataFrame:
+    """ADF and KPSS results for several series, with a joint verdict."""
     rows = []
     for name, s in series.items():
         adf, kp = adf_test(s), kpss_test(s)
