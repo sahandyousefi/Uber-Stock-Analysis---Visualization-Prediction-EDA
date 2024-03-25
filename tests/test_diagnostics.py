@@ -24,3 +24,12 @@ def test_ljung_box_detects_autocorrelation():
         ar[t] = 0.6 * ar[t - 1] + e[t]
     assert diag.ljung_box(ar, lags=(5,))["p_value"].iloc[0] < 0.01
     assert diag.ljung_box(_white_noise(), lags=(5,))["p_value"].iloc[0] > 0.01
+
+
+def test_arch_lm_detects_volatility_clustering():
+    rng = np.random.default_rng(2)
+    n, r, sigma2 = 2000, np.zeros(2000), np.full(2000, 1e-4)
+    for t in range(1, n):
+        sigma2[t] = 1e-5 + 0.2 * r[t - 1] ** 2 + 0.75 * sigma2[t - 1]
+        r[t] = np.sqrt(sigma2[t]) * rng.normal()
+    assert diag.arch_lm_test(pd.Series(r))["p_value"] < 0.01
