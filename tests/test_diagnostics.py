@@ -39,3 +39,11 @@ def test_return_summary_fields():
     summary = diag.return_summary(_white_noise())
     assert {"annualised_volatility", "excess_kurtosis", "jarque_bera_p"} <= set(summary.index)
     assert np.isclose(summary["annualised_volatility"], summary["std_daily"] * np.sqrt(252))
+
+
+def test_drawdown_and_stl():
+    close = pd.Series([10.0, 12.0, 9.0, 13.0])
+    assert np.allclose(diag.drawdown(close), [0.0, 0.0, -0.25, 0.0])
+    s = pd.Series(np.sin(np.arange(200) * 2 * np.pi / 21) + np.arange(200) * 0.01)
+    parts = diag.stl_decompose(s, period=21)
+    assert np.allclose(parts["trend"] + parts["seasonal"] + parts["resid"], parts["observed"])
