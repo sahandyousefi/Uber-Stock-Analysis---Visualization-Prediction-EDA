@@ -32,3 +32,11 @@ def set_style() -> None:
             "font.size": 10,
         }
     )
+
+
+def save(fig, path: str | Path) -> Path:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path)
+    plt.close(fig)
+    return path
