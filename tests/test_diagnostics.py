@@ -33,3 +33,9 @@ def test_arch_lm_detects_volatility_clustering():
         sigma2[t] = 1e-5 + 0.2 * r[t - 1] ** 2 + 0.75 * sigma2[t - 1]
         r[t] = np.sqrt(sigma2[t]) * rng.normal()
     assert diag.arch_lm_test(pd.Series(r))["p_value"] < 0.01
+
+
+def test_return_summary_fields():
+    summary = diag.return_summary(_white_noise())
+    assert {"annualised_volatility", "excess_kurtosis", "jarque_bera_p"} <= set(summary.index)
+    assert np.isclose(summary["annualised_volatility"], summary["std_daily"] * np.sqrt(252))
