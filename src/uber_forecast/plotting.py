@@ -40,3 +40,16 @@ def save(fig, path: str | Path) -> Path:
     fig.savefig(path)
     plt.close(fig)
     return path
+
+
+def price_overview(frame: pd.DataFrame, path) -> Path:
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 7), sharex=True, gridspec_kw={"height_ratios": [3, 1]})
+    close = frame["close"]
+    ax1.plot(close.index, close, lw=1.2, label="Close")
+    ax1.set_title("UBER daily close with 50 and 200 day moving averages")
+    ax1.set_ylabel("USD")
+    ax1.legend(loc="upper left", frameon=False)
+    ax2.bar(frame.index, frame["volume"] / 1e6, width=1.0, color=PALETTE[7])
+    ax2.set_ylabel("Volume (M)")
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    return save(fig, path)
