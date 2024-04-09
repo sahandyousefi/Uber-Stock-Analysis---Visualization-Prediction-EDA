@@ -46,6 +46,8 @@ def price_overview(frame: pd.DataFrame, path) -> Path:
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 7), sharex=True, gridspec_kw={"height_ratios": [3, 1]})
     close = frame["close"]
     ax1.plot(close.index, close, lw=1.2, label="Close")
+    for w, color in [(50, PALETTE[2]), (200, PALETTE[1])]:
+        ax1.plot(close.index, close.rolling(w).mean(), lw=1.0, color=color, label=f"SMA {w}")
     ax1.set_title("UBER daily close with 50 and 200 day moving averages")
     ax1.set_ylabel("USD")
     ax1.legend(loc="upper left", frameon=False)
