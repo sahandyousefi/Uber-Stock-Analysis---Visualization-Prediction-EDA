@@ -72,3 +72,17 @@ def return_distribution(returns: pd.Series, path) -> Path:
     ax2.get_lines()[1].set(color=PALETTE[1])
     ax2.set_title("Normal Q-Q plot")
     return save(fig, path)
+
+
+def rolling_risk(frame: pd.DataFrame, path) -> Path:
+    r = frame["log_return"]
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 6.5), sharex=True)
+    for w in (21, 63):
+        ax1.plot(r.index, r.rolling(w).std() * np.sqrt(252), lw=1.1, label=f"{w}-day")
+    ax1.set_title("Annualised rolling volatility")
+    ax1.legend(frameon=False)
+    dd = frame["close"] / frame["close"].cummax() - 1.0
+    ax2.fill_between(dd.index, dd, 0, color=PALETTE[1], alpha=0.35)
+    ax2.set_title("Drawdown from running peak")
+    ax2.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    return save(fig, path)
