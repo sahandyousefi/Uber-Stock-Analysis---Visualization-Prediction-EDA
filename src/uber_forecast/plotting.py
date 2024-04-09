@@ -55,3 +55,18 @@ def price_overview(frame: pd.DataFrame, path) -> Path:
     ax2.set_ylabel("Volume (M)")
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     return save(fig, path)
+
+
+def return_distribution(returns: pd.Series, path) -> Path:
+    r = returns.dropna()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5))
+    ax1.hist(r, bins=80, density=True, alpha=0.75, color=PALETTE[0], label="Empirical")
+    grid = np.linspace(r.min(), r.max(), 400)
+    ax1.plot(grid, stats.norm.pdf(grid, r.mean(), r.std()), color=PALETTE[1], lw=1.5, label="Normal fit")
+    ax1.set_title("Distribution of daily log returns")
+    ax1.legend(frameon=False)
+    stats.probplot(r, dist="norm", plot=ax2)
+    ax2.get_lines()[0].set(markersize=3, color=PALETTE[0])
+    ax2.get_lines()[1].set(color=PALETTE[1])
+    ax2.set_title("Normal Q-Q plot")
+    return save(fig, path)
