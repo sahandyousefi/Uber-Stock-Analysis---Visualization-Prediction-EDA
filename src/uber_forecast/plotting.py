@@ -63,6 +63,8 @@ def return_distribution(returns: pd.Series, path) -> Path:
     ax1.hist(r, bins=80, density=True, alpha=0.75, color=PALETTE[0], label="Empirical")
     grid = np.linspace(r.min(), r.max(), 400)
     ax1.plot(grid, stats.norm.pdf(grid, r.mean(), r.std()), color=PALETTE[1], lw=1.5, label="Normal fit")
+    df, loc, scale = stats.t.fit(r)
+    ax1.plot(grid, stats.t.pdf(grid, df, loc, scale), color=PALETTE[3], lw=1.5, label=f"Student-t fit (df={df:.1f})")
     ax1.set_title("Distribution of daily log returns")
     ax1.legend(frameon=False)
     stats.probplot(r, dist="norm", plot=ax2)
