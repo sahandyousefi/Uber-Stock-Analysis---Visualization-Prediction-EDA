@@ -86,3 +86,14 @@ def rolling_risk(frame: pd.DataFrame, path) -> Path:
     ax2.set_title("Drawdown from running peak")
     ax2.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     return save(fig, path)
+
+
+def acf_pacf(returns: pd.Series, path, lags: int = 30) -> Path:
+    r = returns.dropna()
+    fig, axes = plt.subplots(2, 2, figsize=(12, 7))
+    plot_acf(r, lags=lags, ax=axes[0, 0], zero=False, title="ACF of returns")
+    plot_pacf(r, lags=lags, ax=axes[0, 1], zero=False, method="ywm", title="PACF of returns")
+    plot_acf(r**2, lags=lags, ax=axes[1, 0], zero=False, title="ACF of squared returns")
+    plot_acf(r.abs(), lags=lags, ax=axes[1, 1], zero=False, title="ACF of absolute returns")
+    fig.tight_layout()
+    return save(fig, path)
