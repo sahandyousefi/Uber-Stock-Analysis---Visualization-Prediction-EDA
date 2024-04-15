@@ -97,3 +97,12 @@ def acf_pacf(returns: pd.Series, path, lags: int = 30) -> Path:
     plot_acf(r.abs(), lags=lags, ax=axes[1, 1], zero=False, title="ACF of absolute returns")
     fig.tight_layout()
     return save(fig, path)
+
+
+def stl_plot(decomp: pd.DataFrame, path) -> Path:
+    fig, axes = plt.subplots(4, 1, figsize=(12, 8), sharex=True)
+    for ax, col in zip(axes, ["observed", "trend", "seasonal", "resid"]):
+        ax.plot(decomp.index, decomp[col], lw=0.9, color=PALETTE[0] if col != "resid" else PALETTE[7])
+        ax.set_ylabel(col.capitalize())
+    axes[0].set_title("STL decomposition of log price (period = 21 trading days)")
+    return save(fig, path)
