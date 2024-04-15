@@ -101,7 +101,7 @@ def acf_pacf(returns: pd.Series, path, lags: int = 30) -> Path:
 
 def stl_plot(decomp: pd.DataFrame, path) -> Path:
     fig, axes = plt.subplots(4, 1, figsize=(12, 8), sharex=True)
-    for ax, col in zip(axes, ["observed", "trend", "seasonal", "resid"]):
+    for ax, col in zip(axes, ["observed", "trend", "seasonal", "resid"], strict=True):
         ax.plot(decomp.index, decomp[col], lw=0.9, color=PALETTE[0] if col != "resid" else PALETTE[7])
         ax.set_ylabel(col.capitalize())
     axes[0].set_title("STL decomposition of log price (period = 21 trading days)")
