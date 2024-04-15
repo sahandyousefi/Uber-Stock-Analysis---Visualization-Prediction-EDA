@@ -76,6 +76,7 @@ def return_summary(returns: pd.Series, periods: int = 252) -> pd.Series:
 
 
 def residual_diagnostics(returns: pd.Series) -> pd.DataFrame:
+    """Combined serial correlation and volatility clustering checks."""
     r = returns.dropna()
     rows = []
     for name, x in {"returns": r, "squared_returns": r**2}.items():
