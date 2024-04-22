@@ -89,6 +89,7 @@ def residual_diagnostics(returns: pd.Series) -> pd.DataFrame:
 
 
 def stl_decompose(series: pd.Series, period: int = 21, robust: bool = True) -> pd.DataFrame:
+    """STL decomposition into trend, seasonal and residual components."""
     res = STL(series.dropna(), period=period, robust=robust).fit()
     return pd.DataFrame({"observed": res.observed, "trend": res.trend, "seasonal": res.seasonal, "resid": res.resid})
 
