@@ -43,6 +43,7 @@ def stationarity_table(series: dict[str, pd.Series]) -> pd.DataFrame:
 
 
 def ljung_box(series: pd.Series, lags: tuple[int, ...] = (5, 10, 21)) -> pd.DataFrame:
+    """Ljung-Box test for serial correlation at several lags."""
     out = acorr_ljungbox(series.dropna(), lags=list(lags))
     out.index.name = "lag"
     return out.rename(columns={"lb_stat": "statistic", "lb_pvalue": "p_value"})
