@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 0.3.0
+
+- Statistical diagnostics: ADF, KPSS, Ljung-Box, ARCH-LM, Jarque-Bera and STL.
+- Exploratory analysis and time-series diagnostics notebooks.
+
 ## 0.2.0
 
 - Feature engineering: lagged returns, rolling statistics, technical indicators, volume, market beta and calendar features.
