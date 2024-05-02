@@ -17,6 +17,13 @@ Daily bars from 10 May 2019 (UBER's first trading day) to 29 December 2023. UBER
 
 The target on day t is the next-day log return, `r(t+1) = ln(Close(t+1) / Close(t))`. Price forecasts are recovered as `Close(t) * exp(forecast)`. Working with returns makes the series stationary, makes errors comparable across price levels and turns the random walk into a simple zero-return benchmark.
 
+### 2. Diagnostics
+
+| Series | ADF p-value | KPSS p-value | Conclusion |
+|:--|--:|--:|:--|
+| Log price | 0.295 | 0.071 | unit root, integrated of order one |
+| Log return | < 0.001 | > 0.10 | stationary |
+
 ### 3. Features
 
 Forty-six features, all computed from data available at the close of day t:
