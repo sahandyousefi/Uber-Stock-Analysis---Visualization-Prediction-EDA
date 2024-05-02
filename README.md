@@ -26,6 +26,13 @@ The target on day t is the next-day log return, `r(t+1) = ln(Close(t+1) / Close(
 
 Returns have excess kurtosis of 9.8 and a Jarque-Bera p-value of zero. Ljung-Box tests find small but significant serial correlation at 10 and 21 lags, while squared returns are strongly autocorrelated (Ljung-Box(10) = 298) and the ARCH-LM test rejects constant variance. On the pre-2023 sample the GJR-GARCH leverage coefficient (0.24) dominates the symmetric ARCH term (0.02), so negative shocks raise future volatility far more than positive ones. STL decomposition shows a strong trend in the log price and a negligible monthly seasonal component.
 
+<p align="center">
+  <img src="reports/figures/return_distribution.png" width="85%" alt="Return distribution">
+</p>
+<p align="center">
+  <img src="reports/figures/acf_pacf.png" width="85%" alt="ACF and PACF">
+</p>
+
 ### 3. Features
 
 Forty-six features, all computed from data available at the close of day t:
