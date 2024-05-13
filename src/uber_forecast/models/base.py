@@ -18,3 +18,6 @@ class Forecaster(ABC):
     @abstractmethod
     def predict(self, X: pd.DataFrame, returns: pd.Series) -> np.ndarray:
         ...
+
+    def __repr__(self) -> str:
+        return f"{type(self).__name__}(name={self.name!r})"
