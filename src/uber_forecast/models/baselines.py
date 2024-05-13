@@ -11,3 +11,6 @@ class RandomWalk(Forecaster):
 
     def fit(self, X, y, returns):
         return self
+
+    def predict(self, X, returns):
+        return np.zeros(len(X))
