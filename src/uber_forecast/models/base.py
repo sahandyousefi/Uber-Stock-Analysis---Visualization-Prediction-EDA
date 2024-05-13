@@ -14,3 +14,7 @@ class Forecaster(ABC):
     @abstractmethod
     def fit(self, X: pd.DataFrame, y: pd.Series, returns: pd.Series) -> Forecaster:
         ...
+
+    @abstractmethod
+    def predict(self, X: pd.DataFrame, returns: pd.Series) -> np.ndarray:
+        ...
