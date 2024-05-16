@@ -31,3 +31,10 @@ class HistoricalMean(Forecaster):
 
     def predict(self, X, returns):
         return np.full(len(X), self.mean_)
+
+
+class MovingAverageReturn(Forecaster):
+
+    def __init__(self, window: int = 21):
+        self.window = window
+        self.name = f"MA({window}) Return"
