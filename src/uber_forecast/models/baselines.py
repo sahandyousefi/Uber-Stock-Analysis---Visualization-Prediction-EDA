@@ -14,3 +14,12 @@ class RandomWalk(Forecaster):
 
     def predict(self, X, returns):
         return np.zeros(len(X))
+
+
+class HistoricalMean(Forecaster):
+
+    name = "Historical Mean"
+
+    def __init__(self, window: int | None = None):
+        self.window = window
+        self.mean_ = 0.0
