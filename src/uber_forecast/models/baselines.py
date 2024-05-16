@@ -23,3 +23,8 @@ class HistoricalMean(Forecaster):
     def __init__(self, window: int | None = None):
         self.window = window
         self.mean_ = 0.0
+
+    def fit(self, X, y, returns):
+        r = returns.dropna()
+        self.mean_ = float(r.iloc[-self.window :].mean() if self.window else r.mean())
+        return self
