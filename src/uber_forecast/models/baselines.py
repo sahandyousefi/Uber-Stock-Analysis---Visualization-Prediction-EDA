@@ -28,3 +28,6 @@ class HistoricalMean(Forecaster):
         r = returns.dropna()
         self.mean_ = float(r.iloc[-self.window :].mean() if self.window else r.mean())
         return self
+
+    def predict(self, X, returns):
+        return np.full(len(X), self.mean_)
