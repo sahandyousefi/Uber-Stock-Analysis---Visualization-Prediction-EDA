@@ -38,3 +38,10 @@ class MovingAverageReturn(Forecaster):
     def __init__(self, window: int = 21):
         self.window = window
         self.name = f"MA({window}) Return"
+
+    def fit(self, X, y, returns):
+        return self
+
+    def predict(self, X, returns):
+        trailing = returns.rolling(self.window).mean()
+        return trailing.reindex(X.index).fillna(0.0).to_numpy()
