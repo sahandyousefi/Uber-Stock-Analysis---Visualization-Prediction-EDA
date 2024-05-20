@@ -7,6 +7,13 @@ import pandas as pd
 
 
 class Forecaster(ABC):
+    """One-step-ahead forecaster of the next trading day's log return.
+
+    ``fit`` receives the training features and targets plus the realised
+    return series up to the forecast origin. ``predict`` receives feature rows
+    for the forecast dates and the realised returns up to the last of those
+    dates; the forecast for date t may only use information up to t.
+    """
 
     name: str = "forecaster"
     refit_every: int | None = None
