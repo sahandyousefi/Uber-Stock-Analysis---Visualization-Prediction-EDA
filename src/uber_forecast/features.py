@@ -119,6 +119,7 @@ def build_features(frame: pd.DataFrame, cfg: dict) -> pd.DataFrame:
 
 
 def make_supervised(frame: pd.DataFrame, features: pd.DataFrame) -> pd.DataFrame:
+    """Attach the next-day log return as target and drop incomplete rows."""
     data = features.copy()
     data[TARGET] = frame["log_return"].shift(-1)
     return data.dropna()
