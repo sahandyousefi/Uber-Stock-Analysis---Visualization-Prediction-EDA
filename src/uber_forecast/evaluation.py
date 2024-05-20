@@ -19,3 +19,14 @@ def rmse(y_true, y_pred) -> float:
 
 def mae(y_true, y_pred) -> float:
     return float(np.mean(np.abs(np.asarray(y_true) - np.asarray(y_pred))))
+
+
+def mape(y_true, y_pred) -> float:
+    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    return float(np.mean(np.abs((y_true - y_pred) / y_true)) * 100.0)
+
+
+def directional_accuracy(y_true, y_pred) -> float:
+    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    mask = y_true != 0
+    return float(np.mean(np.sign(y_true[mask]) == np.sign(y_pred[mask])))
