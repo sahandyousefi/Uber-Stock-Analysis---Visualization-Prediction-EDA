@@ -1,3 +1,5 @@
+"""Figures used in the report and the README."""
+
 from __future__ import annotations
 
 from pathlib import Path
