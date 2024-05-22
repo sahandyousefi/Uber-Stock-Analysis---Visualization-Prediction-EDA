@@ -20,3 +20,17 @@ def test_basic_metrics():
     assert np.isclose(rmse(y, p), np.sqrt(4 / 3))
     assert np.isclose(directional_accuracy(y, p), 2 / 3)
     assert np.isclose(mape([100.0, 200.0], [110.0, 180.0]), 10.0)
+
+
+def test_oos_r2_zero_for_benchmark():
+    y = np.array([0.01, -0.02, 0.03])
+    assert out_of_sample_r2(y, np.zeros(3)) == 0.0
+
+
+def test_diebold_mariano_sign_and_symmetry():
+    rng = np.random.default_rng(1)
+    good, bad = rng.normal(0, 1, 300), rng.normal(0, 2, 300)
+    stat, p = diebold_mariano(good, bad)
+    stat_rev, p_rev = diebold_mariano(bad, good)
+    assert stat < 0 and p < 0.01
+    assert np.isclose(stat, -stat_rev) and np.isclose(p, p_rev)
