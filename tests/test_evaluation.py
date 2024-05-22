@@ -34,3 +34,9 @@ def test_diebold_mariano_sign_and_symmetry():
     stat_rev, p_rev = diebold_mariano(bad, good)
     assert stat < 0 and p < 0.01
     assert np.isclose(stat, -stat_rev) and np.isclose(p, p_rev)
+
+
+def test_qlike_minimised_at_truth():
+    rv = np.array([1.0, 2.0, 3.0])
+    assert qlike(rv, rv) == pytest.approx(0.0)
+    assert qlike(rv, rv * 1.3) > 0
