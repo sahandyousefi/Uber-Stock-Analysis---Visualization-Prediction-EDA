@@ -30,3 +30,9 @@ def directional_accuracy(y_true, y_pred) -> float:
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
     mask = y_true != 0
     return float(np.mean(np.sign(y_true[mask]) == np.sign(y_pred[mask])))
+
+
+def out_of_sample_r2(y_true, y_pred, benchmark=0.0) -> float:
+    y_true = np.asarray(y_true)
+    bench = np.broadcast_to(np.asarray(benchmark, dtype=float), y_true.shape)
+    return float(1.0 - np.sum((y_true - np.asarray(y_pred)) ** 2) / np.sum((y_true - bench) ** 2))
