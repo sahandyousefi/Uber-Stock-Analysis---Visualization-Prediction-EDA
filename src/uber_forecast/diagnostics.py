@@ -17,6 +17,7 @@ def adf_test(series: pd.Series) -> dict:
 
 
 def kpss_test(series: pd.Series) -> dict:
+    """KPSS test; the null hypothesis is level stationarity."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         stat, pvalue, lags, crit = kpss(series.dropna(), regression="c", nlags="auto")
