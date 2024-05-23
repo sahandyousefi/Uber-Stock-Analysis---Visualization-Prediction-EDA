@@ -61,6 +61,12 @@ def walk_forward(
     test_start: str,
     refit_every: int = 21,
 ) -> pd.Series:
+    """Expanding-window walk-forward forecasts of the next-day log return.
+
+    The model is refit at the start of every block of ``refit_every`` test days
+    using only rows whose target was already observed, then asked for one-step
+    forecasts for each day of the block.
+    """
     cols = feature_columns(data)
     test_index = data.index[data.index >= pd.Timestamp(test_start)]
     step = model.refit_every or refit_every
