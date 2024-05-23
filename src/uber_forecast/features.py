@@ -54,6 +54,7 @@ def rolling_beta(asset: pd.Series, bench: pd.Series, window: int = 63) -> pd.Ser
 
 
 def parkinson_volatility(high: pd.Series, low: pd.Series, window: int = 21) -> pd.Series:
+    """Range-based volatility estimator (daily units)."""
     hl = np.log(high / low) ** 2
     return np.sqrt(hl.rolling(window).mean() / (4.0 * np.log(2.0)))
 
