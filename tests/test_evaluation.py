@@ -52,3 +52,7 @@ class _Recorder(Forecaster):
         self.last_train = X.index.max()
         self.last_return = returns.index.max()
         return self
+
+    def predict(self, X, returns):
+        self.calls.append((self.last_train, self.last_return, X.index.min(), X.index.max(), returns.index.max()))
+        return np.zeros(len(X))
