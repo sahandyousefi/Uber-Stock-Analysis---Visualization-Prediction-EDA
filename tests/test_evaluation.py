@@ -40,3 +40,15 @@ def test_qlike_minimised_at_truth():
     rv = np.array([1.0, 2.0, 3.0])
     assert qlike(rv, rv) == pytest.approx(0.0)
     assert qlike(rv, rv * 1.3) > 0
+
+
+class _Recorder(Forecaster):
+    name = "recorder"
+
+    def __init__(self):
+        self.calls = []
+
+    def fit(self, X, y, returns):
+        self.last_train = X.index.max()
+        self.last_return = returns.index.max()
+        return self
