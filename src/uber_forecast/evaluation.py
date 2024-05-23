@@ -81,3 +81,24 @@ def walk_forward(
         preds.append(pd.Series(np.asarray(block_pred, dtype=float), index=block))
     log.info("%s finished in %.1fs", model.name, time.perf_counter() - started)
     return pd.concat(preds).rename(model.name)
+
+
+def forecast_metrics(actual: pd.Series, forecasts: pd.DataFrame, close: pd.Series) -> pd.DataFrame:
+    rows = []
+    base_close = close.reindex(actual.index)
+    next_close = base_close * np.exp(actual)
+    for name in forecasts.columns:
+        pred = forecasts[name].reindex(actual.index)
+        price_pred = base_close * np.exp(pred)
+        rows.append(
+            {
+                "model": name,
+                "rmse_ret": rmse(actual, pred),
+                "mae_ret": mae(actual, pred),
+                "oos_r2": out_of_sample_r2(actual, pred),
+                "dir_acc": directional_accuracy(actual, pred),
+                "rmse_price": rmse(next_close, price_pred),
+                "mape_price": mape(next_close, price_pred),
+            }
+        )
+    return pd.DataFrame(rows).set_index("model")
