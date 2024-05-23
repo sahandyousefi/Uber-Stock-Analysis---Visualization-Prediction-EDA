@@ -52,3 +52,26 @@ def diebold_mariano(e1, e2, h: int = 1, power: int = 2) -> tuple[float, float]:
     stat = dm * correction
     pvalue = 2.0 * stats.t.sf(np.abs(stat), df=n - 1)
     return float(stat), float(pvalue)
+
+
+def walk_forward(
+    model: Forecaster,
+    data: pd.DataFrame,
+    returns: pd.Series,
+    test_start: str,
+    refit_every: int = 21,
+) -> pd.Series:
+    cols = feature_columns(data)
+    test_index = data.index[data.index >= pd.Timestamp(test_start)]
+    step = model.refit_every or refit_every
+    preds = []
+    started = time.perf_counter()
+    for i in range(0, len(test_index), step):
+        block = test_index[i : i + step]
+        origin = block[0]
+        train = data.loc[data.index < origin]
+        model.fit(train[cols], train[TARGET], returns.loc[:origin])
+        block_pred = model.predict(data.loc[block, cols], returns.loc[: block[-1]])
+        preds.append(pd.Series(np.asarray(block_pred, dtype=float), index=block))
+    log.info("%s finished in %.1fs", model.name, time.perf_counter() - started)
+    return pd.concat(preds).rename(model.name)
