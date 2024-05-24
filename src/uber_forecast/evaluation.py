@@ -119,3 +119,19 @@ def qlike(realised_var, forecast_var) -> float:
     rv, fv = np.asarray(realised_var), np.asarray(forecast_var)
     ratio = rv / fv
     return float(np.mean(ratio - np.log(ratio) - 1.0))
+
+
+def volatility_metrics(realised_var: pd.Series, forecasts: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    proxy = realised_var.clip(lower=1e-10)
+    for name in forecasts.columns:
+        fv = forecasts[name].reindex(proxy.index)
+        rows.append(
+            {
+                "model": name,
+                "rmse_vol": rmse(np.sqrt(proxy), np.sqrt(fv)),
+                "mse_var": float(np.mean((proxy - fv) ** 2)),
+                "qlike": qlike(proxy, fv),
+            }
+        )
+    return pd.DataFrame(rows).set_index("model")
