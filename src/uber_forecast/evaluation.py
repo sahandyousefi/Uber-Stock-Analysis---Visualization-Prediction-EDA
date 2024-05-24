@@ -102,3 +102,12 @@ def forecast_metrics(actual: pd.Series, forecasts: pd.DataFrame, close: pd.Serie
             }
         )
     return pd.DataFrame(rows).set_index("model")
+
+
+def dm_table(actual: pd.Series, forecasts: pd.DataFrame, reference: str) -> pd.DataFrame:
+    ref_err = actual - forecasts[reference]
+    rows = []
+    for name in forecasts.columns:
+        if name == reference:
+            continue
+    return pd.DataFrame(rows).set_index("model")
