@@ -113,3 +113,9 @@ def dm_table(actual: pd.Series, forecasts: pd.DataFrame, reference: str) -> pd.D
         stat, p = diebold_mariano(actual - forecasts[name], ref_err)
         rows.append({"model": name, "dm_stat": stat, "p_value": p})
     return pd.DataFrame(rows).set_index("model")
+
+
+def qlike(realised_var, forecast_var) -> float:
+    rv, fv = np.asarray(realised_var), np.asarray(forecast_var)
+    ratio = rv / fv
+    return float(np.mean(ratio - np.log(ratio) - 1.0))
