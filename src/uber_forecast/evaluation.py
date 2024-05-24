@@ -110,4 +110,6 @@ def dm_table(actual: pd.Series, forecasts: pd.DataFrame, reference: str) -> pd.D
     for name in forecasts.columns:
         if name == reference:
             continue
+        stat, p = diebold_mariano(actual - forecasts[name], ref_err)
+        rows.append({"model": name, "dm_stat": stat, "p_value": p})
     return pd.DataFrame(rows).set_index("model")
