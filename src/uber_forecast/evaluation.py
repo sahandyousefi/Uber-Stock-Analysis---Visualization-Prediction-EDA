@@ -126,6 +126,7 @@ def qlike(realised_var, forecast_var) -> float:
 
 
 def volatility_metrics(realised_var: pd.Series, forecasts: pd.DataFrame) -> pd.DataFrame:
+    """Accuracy of variance forecasts against squared returns."""
     rows = []
     proxy = realised_var.clip(lower=1e-10)
     for name in forecasts.columns:
