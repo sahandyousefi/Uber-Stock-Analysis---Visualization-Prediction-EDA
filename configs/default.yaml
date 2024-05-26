@@ -11,6 +11,9 @@ split:
   tuning_start: "2022-01-01"
   test_start: "2023-01-01"
 
+walk_forward:
+  refit_every: 21
+
 features:
   return_lags: [1, 2, 3, 5, 10]
   windows: [5, 10, 21, 63]
