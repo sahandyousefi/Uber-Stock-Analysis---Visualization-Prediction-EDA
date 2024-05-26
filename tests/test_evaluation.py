@@ -56,3 +56,14 @@ class _Recorder(Forecaster):
     def predict(self, X, returns):
         self.calls.append((self.last_train, self.last_return, X.index.min(), X.index.max(), returns.index.max()))
         return np.zeros(len(X))
+
+
+def test_walk_forward_has_no_leakage(frame):
+    data = pd.DataFrame({"x": frame["log_return"], TARGET: frame["log_return"].shift(-1)}).dropna()
+    model = _Recorder()
+    preds = walk_forward(model, data, frame["log_return"], str(data.index[300].date()), refit_every=20)
+    assert preds.index.equals(data.index[300:])
+    for last_train, last_return, first, last, ret_end in model.calls:
+        assert last_train < first
+        assert last_return == first
+        assert ret_end == last
