@@ -60,6 +60,7 @@ def parkinson_volatility(high: pd.Series, low: pd.Series, window: int = 21) -> p
 
 
 def calendar_features(index: pd.DatetimeIndex) -> pd.DataFrame:
+    """Cyclical encodings of day of week and month."""
     dow = index.dayofweek.to_numpy()
     month = index.month.to_numpy()
     return pd.DataFrame(
