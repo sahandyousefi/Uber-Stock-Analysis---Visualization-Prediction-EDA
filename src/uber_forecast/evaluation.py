@@ -39,6 +39,10 @@ def out_of_sample_r2(y_true, y_pred, benchmark=0.0) -> float:
 
 
 def diebold_mariano(e1, e2, h: int = 1, power: int = 2) -> tuple[float, float]:
+    """Diebold-Mariano test with the Harvey-Leybourne-Newbold correction.
+
+    A negative statistic means the first forecast has lower loss.
+    """
     e1, e2 = np.asarray(e1, dtype=float), np.asarray(e2, dtype=float)
     d = np.abs(e1) ** power - np.abs(e2) ** power
     n = len(d)
