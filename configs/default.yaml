@@ -19,3 +19,8 @@ features:
   windows: [5, 10, 21, 63]
   sma_windows: [10, 50, 200]
   beta_window: 63
+
+models:
+  arima:
+    max_p: 3
+    max_q: 3
