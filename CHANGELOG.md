@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 0.4.0
+
+- Forecaster interface and naive benchmarks.
+- Walk-forward evaluation engine, accuracy metrics and the Diebold-Mariano test.
+
 ## 0.3.0
 
 - Statistical diagnostics: ADF, KPSS, Ljung-Box, ARCH-LM, Jarque-Bera and STL.
