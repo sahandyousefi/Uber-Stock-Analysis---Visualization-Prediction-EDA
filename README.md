@@ -45,3 +45,7 @@ Forty-six features, all computed from data available at the close of day t:
 - **Calendar:** sine and cosine encodings of weekday and month.
 
 A dedicated test perturbs all prices after a date t and checks that no feature on or before t changes. Exact definitions are listed in [docs/feature_reference.md](docs/feature_reference.md).
+
+### 5. Evaluation protocol
+
+An expanding-window walk-forward over 2023. At the start of each block of 21 trading days (63 for the LSTM) the model is refit on every observation whose target was already known, and then produces one-step-ahead forecasts for each day of the block using only information up to that day. Statistical models keep their parameters fixed inside a block but update their filtered state daily. Accuracy is reported on returns and on prices, and the Diebold-Mariano test with the Harvey-Leybourne-Newbold small-sample correction compares every model with the random walk.
