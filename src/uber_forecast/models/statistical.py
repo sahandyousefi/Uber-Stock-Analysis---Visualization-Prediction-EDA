@@ -21,3 +21,15 @@ def _one_step_from_filter(results, series: pd.Series, dates: pd.Index) -> pd.Ser
     ahead = fitted.shift(-1)
     ahead.iloc[-1] = float(np.asarray(applied.forecast(1))[0])
     return ahead.reindex(dates)
+
+
+class ARIMAForecaster(Forecaster):
+
+    name = "ARIMA"
+
+    def __init__(self, max_p: int = 3, max_q: int = 3, order: tuple[int, int, int] | None = None):
+        self.max_p = max_p
+        self.max_q = max_q
+        self.fixed_order = order
+        self.order_: tuple[int, int, int] | None = None
+        self.results_ = None
