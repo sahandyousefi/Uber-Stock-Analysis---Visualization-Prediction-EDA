@@ -12,6 +12,7 @@ from .base import Forecaster
 
 
 def _positional(series: pd.Series) -> pd.Series:
+    """Drop the date index so statsmodels does not need a regular frequency."""
     return pd.Series(series.to_numpy(dtype=float))
 
 
