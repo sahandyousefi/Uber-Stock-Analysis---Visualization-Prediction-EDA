@@ -38,3 +38,14 @@ class ARIMAForecaster(Forecaster):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             return ARIMA(y, order=order, trend="c").fit()
+
+    def select_order(self, y: pd.Series) -> tuple[int, int, int]:
+        best, best_aic = (0, 0, 0), np.inf
+        for p, q in itertools.product(range(self.max_p + 1), range(self.max_q + 1)):
+            try:
+                aic = self._fit_order(y, (p, 0, q)).aic
+            except (ValueError, np.linalg.LinAlgError):
+                continue
+            if aic < best_aic:
+                best, best_aic = (p, 0, q), aic
+        return best
