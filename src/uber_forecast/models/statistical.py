@@ -33,3 +33,8 @@ class ARIMAForecaster(Forecaster):
         self.fixed_order = order
         self.order_: tuple[int, int, int] | None = None
         self.results_ = None
+
+    def _fit_order(self, y: pd.Series, order):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return ARIMA(y, order=order, trend="c").fit()
