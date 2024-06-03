@@ -1,3 +1,5 @@
+"""Common interface for next-day return forecasters."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
