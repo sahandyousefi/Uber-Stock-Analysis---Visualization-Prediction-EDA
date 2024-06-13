@@ -57,3 +57,18 @@ class ARIMAForecaster(Forecaster):
         self.results_ = self._fit_order(r, self.order_)
         self.name = f"ARIMA{self.order_}"
         return self
+
+    def predict(self, X, returns):
+        r = returns.dropna()
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return _one_step_from_filter(self.results_, r, X.index).to_numpy()
+
+
+class DampedHoltForecaster(Forecaster):
+
+    name = "Damped Holt (ETS)"
+
+    def __init__(self, damped_trend: bool = True):
+        self.damped_trend = damped_trend
+        self.results_ = None
