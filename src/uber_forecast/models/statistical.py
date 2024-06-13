@@ -72,3 +72,11 @@ class DampedHoltForecaster(Forecaster):
     def __init__(self, damped_trend: bool = True):
         self.damped_trend = damped_trend
         self.results_ = None
+
+    def fit(self, X, y, returns):
+        log_price = _positional(returns.dropna().cumsum())
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            model = ExponentialSmoothing(log_price, trend=True, damped_trend=self.damped_trend)
+            self.results_ = model.fit(disp=False)
+        return self
