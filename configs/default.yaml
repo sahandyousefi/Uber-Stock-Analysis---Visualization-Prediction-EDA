@@ -24,3 +24,5 @@ models:
   arima:
     max_p: 3
     max_q: 3
+  ets:
+    damped_trend: true
