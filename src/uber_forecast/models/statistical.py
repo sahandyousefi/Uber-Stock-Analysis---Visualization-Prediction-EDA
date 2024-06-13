@@ -50,3 +50,10 @@ class ARIMAForecaster(Forecaster):
             if aic < best_aic:
                 best, best_aic = (p, 0, q), aic
         return best
+
+    def fit(self, X, y, returns):
+        r = _positional(returns.dropna())
+        self.order_ = self.fixed_order or self.select_order(r)
+        self.results_ = self._fit_order(r, self.order_)
+        self.name = f"ARIMA{self.order_}"
+        return self
