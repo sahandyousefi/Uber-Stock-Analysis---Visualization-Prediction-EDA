@@ -18,3 +18,8 @@ class GARCHModel:
         self.dist = dist
         self.ar_lags = ar_lags
         self.params_: pd.Series | None = None
+
+    @property
+    def label(self) -> str:
+        kind = "GJR-GARCH" if self.o else "GARCH"
+        return f"AR({self.ar_lags})-{kind}({self.p},{self.q})-{self.dist}"
