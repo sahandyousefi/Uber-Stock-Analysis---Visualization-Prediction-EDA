@@ -66,6 +66,11 @@ class ARIMAForecaster(Forecaster):
 
 
 class DampedHoltForecaster(Forecaster):
+    """Exponential smoothing with damped additive trend on the log price.
+
+    The log price is rebuilt from cumulative log returns, so the level is
+    defined up to a constant that cancels in the forecast return.
+    """
 
     name = "Damped Holt (ETS)"
 
