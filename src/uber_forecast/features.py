@@ -41,6 +41,7 @@ def bollinger_percent_b(close: pd.Series, window: int = 20, n_std: float = 2.0) 
 
 
 def average_true_range(high: pd.Series, low: pd.Series, close: pd.Series, window: int = 14) -> pd.Series:
+    """Average True Range with Wilder smoothing."""
     prev = close.shift(1)
     tr = pd.concat([high - low, (high - prev).abs(), (low - prev).abs()], axis=1).max(axis=1)
     return tr.ewm(alpha=1.0 / window, adjust=False, min_periods=window).mean()
