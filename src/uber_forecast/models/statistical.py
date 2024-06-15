@@ -80,3 +80,10 @@ class DampedHoltForecaster(Forecaster):
             model = ExponentialSmoothing(log_price, trend=True, damped_trend=self.damped_trend)
             self.results_ = model.fit(disp=False)
         return self
+
+    def predict(self, X, returns):
+        log_price = returns.dropna().cumsum()
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            ahead = _one_step_from_filter(self.results_, log_price, X.index)
+        return (ahead - log_price.reindex(X.index)).to_numpy()
