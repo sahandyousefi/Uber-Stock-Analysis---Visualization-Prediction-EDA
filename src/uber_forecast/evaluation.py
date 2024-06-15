@@ -28,6 +28,8 @@ def mape(y_true, y_pred) -> float:
 
 def directional_accuracy(y_true, y_pred) -> float:
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    if np.all(y_pred == 0):
+        return float("nan")
     mask = y_true != 0
     return float(np.mean(np.sign(y_true[mask]) == np.sign(y_pred[mask])))
 

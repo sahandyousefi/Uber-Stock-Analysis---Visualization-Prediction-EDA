@@ -22,6 +22,10 @@ def test_basic_metrics():
     assert np.isclose(mape([100.0, 200.0], [110.0, 180.0]), 10.0)
 
 
+def test_directional_accuracy_undefined_for_zero_forecast():
+    assert np.isnan(directional_accuracy([0.1, -0.2], [0.0, 0.0]))
+
+
 def test_oos_r2_zero_for_benchmark():
     y = np.array([0.01, -0.02, 0.03])
     assert out_of_sample_r2(y, np.zeros(3)) == 0.0
