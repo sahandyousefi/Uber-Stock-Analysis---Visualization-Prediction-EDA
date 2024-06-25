@@ -47,3 +47,6 @@ class GARCHModel:
             {"mean": fc.mean["h.1"] / SCALE, "variance": fc.variance["h.1"] / SCALE**2}
         )
         return out.reindex(dates)
+
+    def summary_params(self) -> pd.Series:
+        return self.params_.copy()
