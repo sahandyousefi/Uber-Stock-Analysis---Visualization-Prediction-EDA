@@ -25,6 +25,7 @@ def _one_step_from_filter(results, series: pd.Series, dates: pd.Index) -> pd.Ser
 
 
 class ARIMAForecaster(Forecaster):
+    """ARIMA(p, 0, q) with constant on daily log returns, order chosen by AIC."""
 
     name = "ARIMA"
 
