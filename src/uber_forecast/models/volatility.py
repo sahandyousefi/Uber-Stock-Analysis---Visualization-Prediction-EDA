@@ -37,3 +37,13 @@ class GARCHModel:
             warnings.simplefilter("ignore")
             self.params_ = self._spec(returns).fit(disp="off", show_warning=False).params
         return self
+
+    def forecast(self, returns: pd.Series, dates: pd.Index) -> pd.DataFrame:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            res = self._spec(returns).fix(self.params_)
+            fc = res.forecast(horizon=1, start=dates[0], reindex=False)
+        out = pd.DataFrame(
+            {"mean": fc.mean["h.1"] / SCALE, "variance": fc.variance["h.1"] / SCALE**2}
+        )
+        return out.reindex(dates)
