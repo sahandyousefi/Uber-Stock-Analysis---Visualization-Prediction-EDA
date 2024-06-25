@@ -31,3 +31,9 @@ class GARCHModel:
             r, mean=mean, lags=self.ar_lags or None, vol="GARCH",
             p=self.p, o=self.o, q=self.q, dist=self.dist, rescale=False,
         )
+
+    def fit(self, returns: pd.Series) -> GARCHModel:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            self.params_ = self._spec(returns).fit(disp="off", show_warning=False).params
+        return self
