@@ -23,3 +23,11 @@ class GARCHModel:
     def label(self) -> str:
         kind = "GJR-GARCH" if self.o else "GARCH"
         return f"AR({self.ar_lags})-{kind}({self.p},{self.q})-{self.dist}"
+
+    def _spec(self, returns: pd.Series):
+        r = returns.dropna() * SCALE
+        mean = "AR" if self.ar_lags else "Constant"
+        return arch_model(
+            r, mean=mean, lags=self.ar_lags or None, vol="GARCH",
+            p=self.p, o=self.o, q=self.q, dist=self.dist, rescale=False,
+        )
