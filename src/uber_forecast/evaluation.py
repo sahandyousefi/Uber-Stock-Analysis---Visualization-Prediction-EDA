@@ -35,6 +35,7 @@ def directional_accuracy(y_true, y_pred) -> float:
 
 
 def out_of_sample_r2(y_true, y_pred, benchmark=0.0) -> float:
+    """Campbell-Thompson R2 against a benchmark forecast (zero by default)."""
     y_true = np.asarray(y_true)
     bench = np.broadcast_to(np.asarray(benchmark, dtype=float), y_true.shape)
     return float(1.0 - np.sum((y_true - np.asarray(y_pred)) ** 2) / np.sum((y_true - bench) ** 2))
