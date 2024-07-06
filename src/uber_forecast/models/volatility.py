@@ -71,3 +71,6 @@ class EWMAVolatility:
     def __init__(self, lam: float = 0.94):
         self.lam = lam
         self.label = f"EWMA ({lam})"
+
+    def fit(self, returns: pd.Series) -> EWMAVolatility:
+        return self
