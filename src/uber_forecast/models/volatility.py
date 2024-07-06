@@ -61,3 +61,6 @@ class GARCHForecaster(Forecaster):
     def fit(self, X, y, returns):
         self.model.fit(returns)
         return self
+
+    def predict(self, X, returns):
+        return self.model.forecast(returns, X.index)["mean"].to_numpy()
