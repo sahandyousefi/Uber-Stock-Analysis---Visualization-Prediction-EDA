@@ -50,3 +50,10 @@ class GARCHModel:
 
     def summary_params(self) -> pd.Series:
         return self.params_.copy()
+
+
+class GARCHForecaster(Forecaster):
+
+    def __init__(self, **kwargs):
+        self.model = GARCHModel(**kwargs)
+        self.name = self.model.label
