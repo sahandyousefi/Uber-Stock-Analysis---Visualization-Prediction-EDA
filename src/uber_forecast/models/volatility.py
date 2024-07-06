@@ -57,3 +57,7 @@ class GARCHForecaster(Forecaster):
     def __init__(self, **kwargs):
         self.model = GARCHModel(**kwargs)
         self.name = self.model.label
+
+    def fit(self, X, y, returns):
+        self.model.fit(returns)
+        return self
