@@ -64,3 +64,10 @@ class GARCHForecaster(Forecaster):
 
     def predict(self, X, returns):
         return self.model.forecast(returns, X.index)["mean"].to_numpy()
+
+
+class EWMAVolatility:
+
+    def __init__(self, lam: float = 0.94):
+        self.lam = lam
+        self.label = f"EWMA ({lam})"
