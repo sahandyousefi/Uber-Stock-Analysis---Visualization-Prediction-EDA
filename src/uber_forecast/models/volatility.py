@@ -86,3 +86,6 @@ class RollingVolatility:
     def __init__(self, window: int = 21):
         self.window = window
         self.label = f"Rolling {window}d"
+
+    def fit(self, returns: pd.Series) -> RollingVolatility:
+        return self
