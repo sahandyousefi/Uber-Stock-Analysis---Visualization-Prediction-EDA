@@ -74,3 +74,8 @@ class EWMAVolatility:
 
     def fit(self, returns: pd.Series) -> EWMAVolatility:
         return self
+
+    def forecast(self, returns: pd.Series, dates: pd.Index) -> pd.DataFrame:
+        r = returns.dropna()
+        var = (r**2).ewm(alpha=1.0 - self.lam, adjust=False).mean()
+        return pd.DataFrame({"variance": var.reindex(dates)})
