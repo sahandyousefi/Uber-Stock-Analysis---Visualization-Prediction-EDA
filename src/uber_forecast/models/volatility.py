@@ -89,3 +89,7 @@ class RollingVolatility:
 
     def fit(self, returns: pd.Series) -> RollingVolatility:
         return self
+
+    def forecast(self, returns: pd.Series, dates: pd.Index) -> pd.DataFrame:
+        var = returns.dropna().rolling(self.window).var()
+        return pd.DataFrame({"variance": var.reindex(dates)})
