@@ -79,3 +79,10 @@ class EWMAVolatility:
         r = returns.dropna()
         var = (r**2).ewm(alpha=1.0 - self.lam, adjust=False).mean()
         return pd.DataFrame({"variance": var.reindex(dates)})
+
+
+class RollingVolatility:
+
+    def __init__(self, window: int = 21):
+        self.window = window
+        self.label = f"Rolling {window}d"
