@@ -27,6 +27,7 @@ def mape(y_true, y_pred) -> float:
 
 
 def directional_accuracy(y_true, y_pred) -> float:
+    """Share of days where the forecast sign matches the realised sign."""
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
     if np.all(y_pred == 0):
         return float("nan")
