@@ -58,6 +58,7 @@ def arch_lm_test(series: pd.Series, lags: int = 10) -> dict:
 
 
 def return_summary(returns: pd.Series, periods: int = 252) -> pd.Series:
+    """Descriptive statistics of daily log returns."""
     r = returns.dropna()
     jb_stat, jb_p = stats.jarque_bera(r)
     return pd.Series(
