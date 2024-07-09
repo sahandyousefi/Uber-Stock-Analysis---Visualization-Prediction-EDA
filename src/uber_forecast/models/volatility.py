@@ -93,3 +93,15 @@ class RollingVolatility:
     def forecast(self, returns: pd.Series, dates: pd.Index) -> pd.DataFrame:
         var = returns.dropna().rolling(self.window).var()
         return pd.DataFrame({"variance": var.reindex(dates)})
+
+
+def walk_forward_variance(models: list, returns: pd.Series, dates: pd.Index, refit_every: int = 21) -> pd.DataFrame:
+    columns = {}
+    for model in models:
+        parts = []
+        for i in range(0, len(dates), refit_every):
+            block = dates[i : i + refit_every]
+            model.fit(returns.loc[: block[0]])
+            parts.append(model.forecast(returns.loc[: block[-1]], block)["variance"])
+        columns[model.label] = pd.concat(parts)
+    return pd.DataFrame(columns)
