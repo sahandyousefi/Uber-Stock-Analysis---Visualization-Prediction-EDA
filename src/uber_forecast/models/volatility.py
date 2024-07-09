@@ -105,3 +105,7 @@ def walk_forward_variance(models: list, returns: pd.Series, dates: pd.Index, ref
             parts.append(model.forecast(returns.loc[: block[-1]], block)["variance"])
         columns[model.label] = pd.concat(parts)
     return pd.DataFrame(columns)
+
+
+def annualised_vol(variance: pd.Series | np.ndarray, periods: int = 252):
+    return np.sqrt(np.asarray(variance) * periods)
