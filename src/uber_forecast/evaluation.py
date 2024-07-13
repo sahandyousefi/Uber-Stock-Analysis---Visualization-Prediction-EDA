@@ -124,6 +124,7 @@ def dm_table(actual: pd.Series, forecasts: pd.DataFrame, reference: str) -> pd.D
 
 
 def qlike(realised_var, forecast_var) -> float:
+    """QLIKE loss, robust to noise in the volatility proxy."""
     rv, fv = np.asarray(realised_var), np.asarray(forecast_var)
     ratio = rv / fv
     return float(np.mean(ratio - np.log(ratio) - 1.0))
