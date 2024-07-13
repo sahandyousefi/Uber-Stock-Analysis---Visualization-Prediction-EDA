@@ -98,4 +98,5 @@ def stl_decompose(series: pd.Series, period: int = 21, robust: bool = True) -> p
 
 
 def drawdown(close: pd.Series) -> pd.Series:
+    """Percentage drawdown from the running maximum."""
     return close / close.cummax() - 1.0
