@@ -10,3 +10,7 @@ All forecasters implement the same interface (`models/base.py`):
 - `predict(X, returns)` receives the feature rows of the forecast dates and the returns up to the last of those dates, and returns one forecast per row.
 
 This lets feature-based learners and univariate time-series models share one walk-forward engine without either one seeing future data.
+
+## Benchmarks
+
+**Random walk.** `E[r(t+1)] = 0`, so the price forecast is today's close. Under weak-form market efficiency this is the forecast to beat.
