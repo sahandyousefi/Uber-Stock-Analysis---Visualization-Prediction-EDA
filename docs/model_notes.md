@@ -5,3 +5,6 @@ Technical reference for the models, tests and metrics implemented in `src/uber_f
 ## Forecasting setup
 
 All forecasters implement the same interface (`models/base.py`):
+
+- `fit(X, y, returns)` receives the feature rows and targets of the training window and the realised return series up to the forecast origin.
+- `predict(X, returns)` receives the feature rows of the forecast dates and the returns up to the last of those dates, and returns one forecast per row.
