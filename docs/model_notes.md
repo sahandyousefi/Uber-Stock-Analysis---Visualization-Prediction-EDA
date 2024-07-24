@@ -18,3 +18,7 @@ This lets feature-based learners and univariate time-series models share one wal
 **Historical mean.** `E[r(t+1)] = mean(r(1..t))`, a random walk with drift.
 
 **Moving average of returns.** `E[r(t+1)] = mean(r(t-20..t))`, a one-month time-series momentum rule.
+
+## ARIMA
+
+An ARMA(p, q) model with constant is fitted to log returns, which is an ARIMA(p, 1, q) model for the log price:
