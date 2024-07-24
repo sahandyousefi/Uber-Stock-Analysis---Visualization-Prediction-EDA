@@ -16,3 +16,5 @@ This lets feature-based learners and univariate time-series models share one wal
 **Random walk.** `E[r(t+1)] = 0`, so the price forecast is today's close. Under weak-form market efficiency this is the forecast to beat.
 
 **Historical mean.** `E[r(t+1)] = mean(r(1..t))`, a random walk with drift.
+
+**Moving average of returns.** `E[r(t+1)] = mean(r(t-20..t))`, a one-month time-series momentum rule.
