@@ -28,3 +28,7 @@ r(t) = c + phi_1 r(t-1) + ... + phi_p r(t-p) + e(t) + theta_1 e(t-1) + ... + the
 ```
 
 The order is chosen by AIC over p, q in {0, 1, 2, 3} at every refit. Parameters are estimated by exact maximum likelihood in state-space form (statsmodels). Inside a walk-forward block the parameters stay fixed and the Kalman filter is re-run on the extended sample (`results.apply`), so each one-step forecast uses all returns up to its origin.
+
+## Damped trend exponential smoothing
+
+Holt's linear method with a damped additive trend on the log price `l(t) = ln P(t)`:
