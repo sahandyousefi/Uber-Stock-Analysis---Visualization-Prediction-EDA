@@ -38,3 +38,9 @@ level(t) = alpha y(t) + (1 - alpha)(level(t-1) + phi trend(t-1))
 trend(t) = beta (level(t) - level(t-1)) + (1 - beta) phi trend(t-1)
 forecast(t+1) = level(t) + phi trend(t)
 ```
+
+The return forecast is `forecast(t+1) - l(t)`. The damping factor `phi < 1` keeps the model from extrapolating short-lived trends. The state-space implementation is used so that filtered states can be updated daily without re-estimation.
+
+## GJR-GARCH with Student-t innovations
+
+Mean and variance equations, with returns scaled to percent for numerical stability:
