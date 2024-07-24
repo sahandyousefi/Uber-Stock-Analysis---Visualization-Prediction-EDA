@@ -44,3 +44,8 @@ The return forecast is `forecast(t+1) - l(t)`. The damping factor `phi < 1` keep
 ## GJR-GARCH with Student-t innovations
 
 Mean and variance equations, with returns scaled to percent for numerical stability:
+
+```
+r(t)       = mu + a r(t-1) + e(t),          e(t) = sigma(t) z(t),  z(t) ~ standardised Student-t(nu)
+sigma2(t)  = omega + alpha e(t-1)^2 + gamma e(t-1)^2 1[e(t-1) < 0] + beta sigma2(t-1)
+```
