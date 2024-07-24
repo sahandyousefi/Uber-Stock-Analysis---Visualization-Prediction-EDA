@@ -32,3 +32,9 @@ The order is chosen by AIC over p, q in {0, 1, 2, 3} at every refit. Parameters 
 ## Damped trend exponential smoothing
 
 Holt's linear method with a damped additive trend on the log price `l(t) = ln P(t)`:
+
+```
+level(t) = alpha y(t) + (1 - alpha)(level(t-1) + phi trend(t-1))
+trend(t) = beta (level(t) - level(t-1)) + (1 - beta) phi trend(t-1)
+forecast(t+1) = level(t) + phi trend(t)
+```
