@@ -57,3 +57,5 @@ The conditional mean is used as a return forecast and the conditional variance a
 ## Volatility benchmarks
 
 **EWMA (RiskMetrics).** `sigma2(t+1) = lambda sigma2(t) + (1 - lambda) r(t)^2` with `lambda = 0.94`.
+
+**Rolling variance.** Sample variance of the last 21 daily returns.
