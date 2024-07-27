@@ -49,3 +49,5 @@ Mean and variance equations, with returns scaled to percent for numerical stabil
 r(t)       = mu + a r(t-1) + e(t),          e(t) = sigma(t) z(t),  z(t) ~ standardised Student-t(nu)
 sigma2(t)  = omega + alpha e(t-1)^2 + gamma e(t-1)^2 1[e(t-1) < 0] + beta sigma2(t-1)
 ```
+
+`gamma` captures the leverage effect: a negative shock raises next-day variance by `alpha + gamma` times its square, a positive one only by `alpha`. Persistence is `alpha + gamma / 2 + beta` and the half-life of a variance shock is `ln(0.5) / ln(persistence)` days. Parameters are estimated by maximum likelihood (`arch` package) at each refit and then fixed while the variance recursion runs forward through the block.
