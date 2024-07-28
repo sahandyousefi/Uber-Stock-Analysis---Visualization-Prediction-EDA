@@ -32,3 +32,8 @@ models:
     dist: t
   ridge:
     alpha: 50.0
+  random_forest:
+    n_estimators: 500
+    max_depth: 4
+    min_samples_leaf: 25
+    max_features: 0.5
