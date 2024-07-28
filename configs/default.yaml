@@ -30,3 +30,5 @@ models:
     p: 1
     q: 1
     dist: t
+  ridge:
+    alpha: 50.0
