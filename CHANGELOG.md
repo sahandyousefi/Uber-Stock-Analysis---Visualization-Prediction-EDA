@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 0.5.0
+
+- ARIMA with AIC order selection and damped trend exponential smoothing.
+- GJR-GARCH, EWMA and rolling volatility models with walk-forward variance forecasts.
+
 ## 0.4.0
 
 - Forecaster interface and naive benchmarks.
