@@ -86,5 +86,6 @@ def load_dataset(cfg: dict) -> pd.DataFrame:
 
 
 def split_by_date(frame: pd.DataFrame, test_start: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Chronological split; rows on or after ``test_start`` go to the test set."""
     cut = pd.Timestamp(test_start)
     return frame.loc[frame.index < cut], frame.loc[frame.index >= cut]
