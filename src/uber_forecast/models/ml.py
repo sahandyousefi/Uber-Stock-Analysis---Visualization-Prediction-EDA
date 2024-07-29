@@ -29,3 +29,14 @@ class SklearnForecaster(Forecaster):
 
     def predict(self, X, returns):
         return self.model_.predict(X[self.columns_].to_numpy())
+
+    def feature_importance(self) -> pd.Series:
+        est = self.model_[-1] if isinstance(self.model_, Pipeline) else self.model_
+        if hasattr(est, "feature_importances_"):
+            values = est.feature_importances_
+        elif hasattr(est, "coef_"):
+            values = np.abs(est.coef_)
+        else:
+            raise AttributeError(f"{self.name} exposes no importances")
+        imp = pd.Series(values, index=self.columns_, dtype=float)
+        return (imp / imp.sum()).sort_values(ascending=False)
