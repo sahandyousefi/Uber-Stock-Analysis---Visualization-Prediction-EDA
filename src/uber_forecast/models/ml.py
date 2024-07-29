@@ -21,3 +21,11 @@ class SklearnForecaster(Forecaster):
         self.estimator = estimator
         self.model_ = None
         self.columns_: list[str] = []
+
+    def fit(self, X, y, returns):
+        self.columns_ = list(X.columns)
+        self.model_ = clone(self.estimator).fit(X.to_numpy(), y.to_numpy())
+        return self
+
+    def predict(self, X, returns):
+        return self.model_.predict(X[self.columns_].to_numpy())
