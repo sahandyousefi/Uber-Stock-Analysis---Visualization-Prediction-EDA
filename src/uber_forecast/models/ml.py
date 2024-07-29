@@ -40,3 +40,7 @@ class SklearnForecaster(Forecaster):
             raise AttributeError(f"{self.name} exposes no importances")
         imp = pd.Series(values, index=self.columns_, dtype=float)
         return (imp / imp.sum()).sort_values(ascending=False)
+
+
+def ridge(alpha: float = 50.0, seed: int = 42) -> SklearnForecaster:
+    return SklearnForecaster("Ridge", make_pipeline(StandardScaler(), Ridge(alpha=alpha)))
