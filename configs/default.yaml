@@ -37,3 +37,10 @@ models:
     max_depth: 4
     min_samples_leaf: 25
     max_features: 0.5
+  xgboost:
+    n_estimators: 300
+    max_depth: 2
+    learning_rate: 0.02
+    subsample: 0.8
+    colsample_bytree: 0.7
+    reg_lambda: 5.0
