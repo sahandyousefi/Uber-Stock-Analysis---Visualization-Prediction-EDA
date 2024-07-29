@@ -1,3 +1,5 @@
+"""Classical time-series models: ARIMA on returns and damped Holt on log prices."""
+
 from __future__ import annotations
 
 import itertools
