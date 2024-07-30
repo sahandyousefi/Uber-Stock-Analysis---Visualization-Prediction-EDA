@@ -44,3 +44,8 @@ class SklearnForecaster(Forecaster):
 
 def ridge(alpha: float = 50.0, seed: int = 42) -> SklearnForecaster:
     return SklearnForecaster("Ridge", make_pipeline(StandardScaler(), Ridge(alpha=alpha)))
+
+
+def random_forest(seed: int = 42, **params) -> SklearnForecaster:
+    est = RandomForestRegressor(random_state=seed, n_jobs=-1, **params)
+    return SklearnForecaster("Random Forest", est)
