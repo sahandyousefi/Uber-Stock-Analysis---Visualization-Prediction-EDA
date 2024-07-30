@@ -53,3 +53,7 @@ models:
     subsample_freq: 1
     colsample_bytree: 0.7
     reg_lambda: 5.0
+tuning:
+  enabled: true
+  n_splits: 4
+  models: [xgboost, lightgbm]
