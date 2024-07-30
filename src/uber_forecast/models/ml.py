@@ -49,3 +49,13 @@ def ridge(alpha: float = 50.0, seed: int = 42) -> SklearnForecaster:
 def random_forest(seed: int = 42, **params) -> SklearnForecaster:
     est = RandomForestRegressor(random_state=seed, n_jobs=-1, **params)
     return SklearnForecaster("Random Forest", est)
+
+
+def xgboost(seed: int = 42, **params) -> SklearnForecaster:
+    est = XGBRegressor(objective="reg:squarederror", random_state=seed, n_jobs=2, verbosity=0, **params)
+    return SklearnForecaster("XGBoost", est)
+
+
+def lightgbm(seed: int = 42, **params) -> SklearnForecaster:
+    est = LGBMRegressor(random_state=seed, n_jobs=2, verbose=-1, **params)
+    return SklearnForecaster("LightGBM", est)
