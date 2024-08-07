@@ -57,7 +57,7 @@ def xgboost(seed: int = 42, **params) -> SklearnForecaster:
 
 
 def lightgbm(seed: int = 42, **params) -> SklearnForecaster:
-    est = LGBMRegressor(random_state=seed, n_jobs=2, verbose=-1, **params)
+    est = LGBMRegressor(random_state=seed, n_jobs=2, verbose=-1, importance_type="gain", **params)
     return SklearnForecaster("LightGBM", est)
 
 
