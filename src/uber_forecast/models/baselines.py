@@ -6,6 +6,7 @@ from .base import Forecaster
 
 
 class RandomWalk(Forecaster):
+    """Zero expected return, i.e. tomorrow's price equals today's close."""
 
     name = "Random Walk"
 
