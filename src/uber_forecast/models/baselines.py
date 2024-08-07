@@ -17,6 +17,7 @@ class RandomWalk(Forecaster):
 
 
 class HistoricalMean(Forecaster):
+    """Random walk with drift estimated from the training window."""
 
     name = "Historical Mean"
 
