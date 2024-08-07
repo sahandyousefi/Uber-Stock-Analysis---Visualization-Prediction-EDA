@@ -39,6 +39,7 @@ class GARCHModel:
         return self
 
     def forecast(self, returns: pd.Series, dates: pd.Index) -> pd.DataFrame:
+        """One-step mean and variance forecasts made at each date in ``dates``."""
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             res = self._spec(returns).fix(self.params_)
