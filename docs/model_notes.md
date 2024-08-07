@@ -63,3 +63,7 @@ The conditional mean is used as a return forecast and the conditional variance a
 ## Regularised linear model
 
 Ridge regression on standardised features minimises `||y - X b||^2 + alpha ||b||^2`. With low signal to noise in daily returns, cross-validation picks a large penalty, which shrinks the forecasts towards the mean return.
+
+## Tree ensembles
+
+**Random Forest.** 500 trees of depth at most 4, at least 25 samples per leaf and half of the features considered at each split. Averaging many decorrelated shallow trees reduces variance.
