@@ -59,3 +59,7 @@ The conditional mean is used as a return forecast and the conditional variance a
 **EWMA (RiskMetrics).** `sigma2(t+1) = lambda sigma2(t) + (1 - lambda) r(t)^2` with `lambda = 0.94`.
 
 **Rolling variance.** Sample variance of the last 21 daily returns.
+
+## Regularised linear model
+
+Ridge regression on standardised features minimises `||y - X b||^2 + alpha ||b||^2`. With low signal to noise in daily returns, cross-validation picks a large penalty, which shrinks the forecasts towards the mean return.
