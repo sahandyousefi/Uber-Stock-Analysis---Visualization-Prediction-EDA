@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 0.6.0
+
+- Ridge, Random Forest, XGBoost and LightGBM forecasters.
+- Hyperparameter tuning with expanding time-series cross-validation on pre-test data.
+
 ## 0.5.0
 
 - ARIMA with AIC order selection and damped trend exponential smoothing.
