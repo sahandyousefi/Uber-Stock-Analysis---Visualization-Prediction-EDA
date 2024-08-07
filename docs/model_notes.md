@@ -67,3 +67,7 @@ Ridge regression on standardised features minimises `||y - X b||^2 + alpha ||b||
 ## Tree ensembles
 
 **Random Forest.** 500 trees of depth at most 4, at least 25 samples per leaf and half of the features considered at each split. Averaging many decorrelated shallow trees reduces variance.
+
+**XGBoost and LightGBM.** Gradient boosted trees with shallow learners, row and column subsampling and L2 leaf penalties. The tuned configurations use a learning rate of 0.01 and 200 trees, i.e. a strongly regularised ensemble.
+
+Hyperparameters are selected once on pre-test data with an expanding `TimeSeriesSplit` (four folds), scoring mean squared error. The test year is never seen during tuning.
