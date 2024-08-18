@@ -35,3 +35,37 @@ class LSTMRegressor(nn.Module):
 def make_windows(values: np.ndarray, window: int) -> np.ndarray:
     idx = np.arange(window)[None, :] + np.arange(len(values) - window + 1)[:, None]
     return values[idx]
+
+
+class LSTMForecaster(Forecaster):
+
+    name = "LSTM"
+
+    def __init__(
+        self,
+        window: int = 30,
+        hidden_size: int = 32,
+        num_layers: int = 1,
+        dropout: float = 0.2,
+        epochs: int = 80,
+        batch_size: int = 32,
+        learning_rate: float = 1e-3,
+        weight_decay: float = 1e-4,
+        patience: int = 10,
+        val_fraction: float = 0.15,
+        refit_every: int | None = 63,
+        seed: int = 42,
+    ):
+        self.window = window
+        self.hidden_size = hidden_size
+        self.num_layers = num_layers
+        self.dropout = dropout
+        self.epochs = epochs
+        self.batch_size = batch_size
+        self.learning_rate = learning_rate
+        self.weight_decay = weight_decay
+        self.patience = patience
+        self.val_fraction = val_fraction
+        self.refit_every = refit_every
+        self.seed = seed
+        self.history_: list[float] = []
