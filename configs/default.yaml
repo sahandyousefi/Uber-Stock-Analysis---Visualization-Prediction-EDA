@@ -53,6 +53,18 @@ models:
     subsample_freq: 1
     colsample_bytree: 0.7
     reg_lambda: 5.0
+  lstm:
+    window: 30
+    hidden_size: 32
+    num_layers: 1
+    dropout: 0.2
+    epochs: 80
+    batch_size: 32
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    patience: 10
+    refit_every: 63
+
 tuning:
   enabled: true
   n_splits: 4
