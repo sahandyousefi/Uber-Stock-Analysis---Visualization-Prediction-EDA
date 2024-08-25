@@ -54,6 +54,7 @@ class GARCHModel:
 
 
 class GARCHForecaster(Forecaster):
+    """Uses the conditional mean of the GARCH model as the return forecast."""
 
     def __init__(self, **kwargs):
         self.model = GARCHModel(**kwargs)
