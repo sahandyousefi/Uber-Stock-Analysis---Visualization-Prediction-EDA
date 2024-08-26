@@ -72,3 +72,46 @@ class LSTMForecaster(Forecaster):
 
     def _scale(self, X: pd.DataFrame) -> np.ndarray:
         return ((X[self.columns_].to_numpy(dtype=np.float32) - self.mu_) / self.sigma_).astype(np.float32)
+
+    def fit(self, X, y, returns):
+        set_seed(self.seed)
+        torch.set_num_threads(2)
+        self.columns_ = list(X.columns)
+        self.mu_ = X.to_numpy(dtype=np.float32).mean(axis=0)
+        self.sigma_ = X.to_numpy(dtype=np.float32).std(axis=0) + 1e-8
+        self.y_mu_, self.y_sigma_ = float(y.mean()), float(y.std())
+        self.train_X_ = X.copy()
+
+        seqs = make_windows(self._scale(X), self.window)
+        targets = ((y.to_numpy(dtype=np.float32) - self.y_mu_) / self.y_sigma_)[self.window - 1 :]
+        n_val = max(int(len(seqs) * self.val_fraction), 1)
+        x_tr, y_tr = torch.from_numpy(seqs[:-n_val]), torch.from_numpy(targets[:-n_val])
+        x_va, y_va = torch.from_numpy(seqs[-n_val:]), torch.from_numpy(targets[-n_val:])
+
+        self.net_ = LSTMRegressor(len(self.columns_), self.hidden_size, self.num_layers, self.dropout)
+        optimiser = torch.optim.AdamW(self.net_.parameters(), lr=self.learning_rate, weight_decay=self.weight_decay)
+        loss_fn = nn.HuberLoss(delta=1.0)
+        loader = DataLoader(TensorDataset(x_tr, y_tr), batch_size=self.batch_size, shuffle=True)
+
+        best_loss, best_state, wait = np.inf, None, 0
+        self.history_ = []
+        for _ in range(self.epochs):
+            self.net_.train()
+            for xb, yb in loader:
+                optimiser.zero_grad()
+                loss = loss_fn(self.net_(xb), yb)
+                loss.backward()
+                optimiser.step()
+            self.net_.eval()
+            with torch.no_grad():
+                val_loss = float(loss_fn(self.net_(x_va), y_va))
+            self.history_.append(val_loss)
+            if val_loss < best_loss - 1e-5:
+                best_loss, best_state, wait = val_loss, copy.deepcopy(self.net_.state_dict()), 0
+            else:
+                wait += 1
+                if wait >= self.patience:
+                    break
+        self.net_.load_state_dict(best_state)
+        self.best_epoch_ = int(np.argmin(self.history_)) + 1
+        return self
