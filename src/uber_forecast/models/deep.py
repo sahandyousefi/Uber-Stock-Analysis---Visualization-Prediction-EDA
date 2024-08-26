@@ -101,6 +101,7 @@ class LSTMForecaster(Forecaster):
                 optimiser.zero_grad()
                 loss = loss_fn(self.net_(xb), yb)
                 loss.backward()
+                nn.utils.clip_grad_norm_(self.net_.parameters(), 1.0)
                 optimiser.step()
             self.net_.eval()
             with torch.no_grad():
@@ -115,3 +116,14 @@ class LSTMForecaster(Forecaster):
         self.net_.load_state_dict(best_state)
         self.best_epoch_ = int(np.argmin(self.history_)) + 1
         return self
+
+    def predict(self, X, returns):
+        context = pd.concat([self.train_X_, X])
+        context = context[~context.index.duplicated(keep="last")].sort_index()
+        scaled = self._scale(context)
+        positions = context.index.get_indexer(X.index)
+        seqs = np.stack([scaled[p - self.window + 1 : p + 1] for p in positions])
+        self.net_.eval()
+        with torch.no_grad():
+            out = self.net_(torch.from_numpy(seqs)).numpy()
+        return out * self.y_sigma_ + self.y_mu_
