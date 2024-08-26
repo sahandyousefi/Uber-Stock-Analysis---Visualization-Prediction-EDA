@@ -69,3 +69,6 @@ class LSTMForecaster(Forecaster):
         self.refit_every = refit_every
         self.seed = seed
         self.history_: list[float] = []
+
+    def _scale(self, X: pd.DataFrame) -> np.ndarray:
+        return ((X[self.columns_].to_numpy(dtype=np.float32) - self.mu_) / self.sigma_).astype(np.float32)
