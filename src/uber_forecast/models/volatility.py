@@ -12,6 +12,11 @@ SCALE = 100.0
 
 
 class GARCHModel:
+    """AR(1) mean with GJR-GARCH(p, o, q) variance and Student-t innovations.
+
+    Returns are scaled to percent for numerical stability; forecasts are
+    returned in decimal log-return units.
+    """
 
     def __init__(self, p: int = 1, o: int = 1, q: int = 1, dist: str = "t", ar_lags: int = 1):
         self.p, self.o, self.q = p, o, q
