@@ -32,3 +32,11 @@ def build_models(cfg: dict, names: list[str] | None = None, tuned: dict | None =
     if unknown:
         raise KeyError(f"unknown models: {unknown}")
     return {name: factories[name]() for name in names}
+
+
+MODEL_NAMES = [
+    "random_walk", "historical_mean", "ma_return", "arima", "ets", "garch",
+    "ridge", "random_forest", "xgboost", "lightgbm", "lstm",
+]
+
+__all__ = ["Forecaster", "build_models", "MODEL_NAMES"]
