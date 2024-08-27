@@ -36,3 +36,15 @@ def test_make_windows_shapes():
     w = make_windows(np.arange(20).reshape(10, 2), 3)
     assert w.shape == (8, 3, 2)
     assert np.array_equal(w[-1], np.arange(14, 20).reshape(3, 2))
+
+
+@pytest.mark.parametrize("name", ["arima", "ets", "garch", "ridge", "xgboost", "lightgbm", "random_forest"])
+def test_models_produce_finite_walk_forward(cfg, frame, supervised, name):
+    cfg["models"]["arima"].update(max_p=1, max_q=1)
+    cfg["models"]["random_forest"]["n_estimators"] = 50
+    model = build_models(cfg, [name])[name]
+    start = str(supervised.index[-40].date())
+    preds = walk_forward(model, supervised, frame["log_return"], start, refit_every=20)
+    assert len(preds) == 40
+    assert np.isfinite(preds).all()
+    assert preds.abs().max() < 0.2
