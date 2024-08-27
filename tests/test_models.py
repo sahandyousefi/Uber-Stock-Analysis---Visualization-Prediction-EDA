@@ -30,3 +30,9 @@ def test_baselines(frame):
     assert np.isclose(hm.predict(X, r)[0], r.iloc[:-5].mean())
     ma = MovingAverageReturn(5).predict(X, r)
     assert np.isclose(ma[-1], r.iloc[-5:].mean())
+
+
+def test_make_windows_shapes():
+    w = make_windows(np.arange(20).reshape(10, 2), 3)
+    assert w.shape == (8, 3, 2)
+    assert np.array_equal(w[-1], np.arange(14, 20).reshape(3, 2))
