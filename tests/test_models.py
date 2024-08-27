@@ -20,3 +20,13 @@ def test_registry_builds_every_model(cfg):
     assert list(models) == MODEL_NAMES
     with pytest.raises(KeyError):
         build_models(cfg, ["prophet"])
+
+
+def test_baselines(frame):
+    X = frame.iloc[-5:][["log_return"]]
+    r = frame["log_return"]
+    assert np.all(RandomWalk().fit(X, None, r).predict(X, r) == 0)
+    hm = HistoricalMean().fit(X, None, r.iloc[:-5])
+    assert np.isclose(hm.predict(X, r)[0], r.iloc[:-5].mean())
+    ma = MovingAverageReturn(5).predict(X, r)
+    assert np.isclose(ma[-1], r.iloc[-5:].mean())
