@@ -1,0 +1,15 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from uber_forecast.evaluation import walk_forward
+from uber_forecast.features import build_features, make_supervised
+from uber_forecast.models import MODEL_NAMES, build_models
+from uber_forecast.models.baselines import HistoricalMean, MovingAverageReturn, RandomWalk
+from uber_forecast.models.deep import make_windows
+from uber_forecast.models.volatility import EWMAVolatility, GARCHModel, walk_forward_variance
+
+
+@pytest.fixture
+def supervised(frame, cfg):
+    return make_supervised(frame, build_features(frame, cfg))
