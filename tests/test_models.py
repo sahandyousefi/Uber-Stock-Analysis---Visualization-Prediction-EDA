@@ -13,3 +13,10 @@ from uber_forecast.models.volatility import EWMAVolatility, GARCHModel, walk_for
 @pytest.fixture
 def supervised(frame, cfg):
     return make_supervised(frame, build_features(frame, cfg))
+
+
+def test_registry_builds_every_model(cfg):
+    models = build_models(cfg)
+    assert list(models) == MODEL_NAMES
+    with pytest.raises(KeyError):
+        build_models(cfg, ["prophet"])
