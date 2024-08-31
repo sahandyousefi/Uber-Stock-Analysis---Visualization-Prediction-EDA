@@ -44,6 +44,7 @@ class LSTMForecaster(Forecaster):
     def __init__(
         self,
         window: int = 30,
+        features: list[str] | None = None,
         hidden_size: int = 32,
         num_layers: int = 1,
         dropout: float = 0.2,
@@ -57,6 +58,7 @@ class LSTMForecaster(Forecaster):
         seed: int = 42,
     ):
         self.window = window
+        self.features = features
         self.hidden_size = hidden_size
         self.num_layers = num_layers
         self.dropout = dropout
@@ -76,6 +78,7 @@ class LSTMForecaster(Forecaster):
     def fit(self, X, y, returns):
         set_seed(self.seed)
         torch.set_num_threads(2)
+        X = X[self.features] if self.features else X
         self.columns_ = list(X.columns)
         self.mu_ = X.to_numpy(dtype=np.float32).mean(axis=0)
         self.sigma_ = X.to_numpy(dtype=np.float32).std(axis=0) + 1e-8
@@ -118,7 +121,7 @@ class LSTMForecaster(Forecaster):
         return self
 
     def predict(self, X, returns):
-        context = pd.concat([self.train_X_, X])
+        context = pd.concat([self.train_X_, X[self.columns_]])
         context = context[~context.index.duplicated(keep="last")].sort_index()
         scaled = self._scale(context)
         positions = context.index.get_indexer(X.index)

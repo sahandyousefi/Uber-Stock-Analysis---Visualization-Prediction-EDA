@@ -54,8 +54,10 @@ models:
     colsample_bytree: 0.7
     reg_lambda: 5.0
   lstm:
-    window: 30
-    hidden_size: 32
+    window: 20
+    features: [ret_lag_1, bench_ret_lag_1, gap_ret, close_open_ret, intraday_range,
+               volume_change, volume_z_21, ret_std_21, rsi_14, close_to_sma_50]
+    hidden_size: 16
     num_layers: 1
     dropout: 0.2
     epochs: 80
