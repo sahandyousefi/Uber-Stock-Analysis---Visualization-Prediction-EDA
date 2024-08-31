@@ -64,3 +64,14 @@ def test_garch_variance_positive(frame):
     var = walk_forward_variance([GARCHModel(), EWMAVolatility()], r, dates, refit_every=15)
     assert var.shape == (30, 2)
     assert (var > 0).all().all()
+
+
+def test_garch_forecast_uses_past_only(frame):
+    r = frame["log_return"]
+    model = GARCHModel().fit(r.iloc[:-50])
+    dates = r.index[-50:-40]
+    a = model.forecast(r.iloc[:-40], dates)
+    shocked = r.copy()
+    shocked.iloc[-40:] *= 5
+    b = model.forecast(shocked, dates)
+    pd.testing.assert_frame_equal(a, b)
