@@ -48,3 +48,11 @@ def test_models_produce_finite_walk_forward(cfg, frame, supervised, name):
     assert len(preds) == 40
     assert np.isfinite(preds).all()
     assert preds.abs().max() < 0.2
+
+
+def test_lstm_smoke(cfg, frame, supervised):
+    cfg["models"]["lstm"].update(epochs=3, refit_every=20)
+    model = build_models(cfg, ["lstm"])["lstm"]
+    start = str(supervised.index[-20].date())
+    preds = walk_forward(model, supervised, frame["log_return"], start)
+    assert len(preds) == 20 and np.isfinite(preds).all()
