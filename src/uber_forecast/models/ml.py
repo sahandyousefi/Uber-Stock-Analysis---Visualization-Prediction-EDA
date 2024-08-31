@@ -1,3 +1,5 @@
+"""Supervised learning models on engineered features."""
+
 from __future__ import annotations
 
 import numpy as np
