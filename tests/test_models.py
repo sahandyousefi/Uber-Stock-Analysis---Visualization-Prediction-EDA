@@ -56,3 +56,11 @@ def test_lstm_smoke(cfg, frame, supervised):
     start = str(supervised.index[-20].date())
     preds = walk_forward(model, supervised, frame["log_return"], start)
     assert len(preds) == 20 and np.isfinite(preds).all()
+
+
+def test_garch_variance_positive(frame):
+    r = frame["log_return"]
+    dates = r.index[-30:]
+    var = walk_forward_variance([GARCHModel(), EWMAVolatility()], r, dates, refit_every=15)
+    assert var.shape == (30, 2)
+    assert (var > 0).all().all()
