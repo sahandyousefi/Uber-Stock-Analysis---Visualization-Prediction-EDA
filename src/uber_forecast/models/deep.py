@@ -1,3 +1,5 @@
+"""Sequence model: stacked LSTM over rolling windows of engineered features."""
+
 from __future__ import annotations
 
 import copy
