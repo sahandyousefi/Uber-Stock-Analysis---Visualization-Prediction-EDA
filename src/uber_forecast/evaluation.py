@@ -113,6 +113,7 @@ def forecast_metrics(actual: pd.Series, forecasts: pd.DataFrame, close: pd.Serie
 
 
 def dm_table(actual: pd.Series, forecasts: pd.DataFrame, reference: str) -> pd.DataFrame:
+    """Diebold-Mariano tests of every model against a reference forecast."""
     ref_err = actual - forecasts[reference]
     rows = []
     for name in forecasts.columns:
