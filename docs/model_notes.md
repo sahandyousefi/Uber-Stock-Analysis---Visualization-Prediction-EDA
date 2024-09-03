@@ -75,3 +75,5 @@ Hyperparameters are selected once on pre-test data with an expanding `TimeSeries
 ## LSTM
 
 A single-layer LSTM with 16 hidden units reads a 20-day window of 10 standardised features (own and market returns, gap, intraday range, volume change and z-score, 21-day volatility, RSI and distance to the 50-day average). The last hidden state passes through dropout and a two-layer head to a scalar forecast of the standardised next-day return.
+
+Training details:
