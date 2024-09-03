@@ -71,3 +71,7 @@ Ridge regression on standardised features minimises `||y - X b||^2 + alpha ||b||
 **XGBoost and LightGBM.** Gradient boosted trees with shallow learners, row and column subsampling and L2 leaf penalties. The tuned configurations use a learning rate of 0.01 and 200 trees, i.e. a strongly regularised ensemble.
 
 Hyperparameters are selected once on pre-test data with an expanding `TimeSeriesSplit` (four folds), scoring mean squared error. The test year is never seen during tuning.
+
+## LSTM
+
+A single-layer LSTM with 16 hidden units reads a 20-day window of 10 standardised features (own and market returns, gap, intraday range, volume change and z-score, 21-day volatility, RSI and distance to the 50-day average). The last hidden state passes through dropout and a two-layer head to a scalar forecast of the standardised next-day return.
