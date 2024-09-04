@@ -82,3 +82,7 @@ Training details:
 - AdamW with weight decay `1e-4`, learning rate `1e-3`, batch size 32 and gradient clipping at norm 1.
 - The last 15% of training windows, in time order, are held out for early stopping with patience 10.
 - The network is refit every 63 trading days. Seeds are fixed for reproducibility.
+
+## Forecast combination
+
+The ensemble forecast is the equal-weighted mean of Ridge, XGBoost, LightGBM and LSTM forecasts. Simple averages are hard to beat in forecast combination because estimated weights are noisy.
