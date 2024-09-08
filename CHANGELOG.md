@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 0.7.0
+
+- LSTM forecaster in PyTorch with chronological early stopping.
+- Model registry that builds every forecaster from the config.
+
 ## 0.6.0
 
 - Ridge, Random Forest, XGBoost and LightGBM forecasters.
