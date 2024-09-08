@@ -34,3 +34,23 @@ def run_backtest(positions: pd.Series, realised: pd.Series, cost_bps: float = 5.
         {"position": pos, "asset_return": simple, "gross": gross, "net": net,
          "turnover": turnover, "equity": (1.0 + net).cumprod()}
     )
+
+
+def performance(net: pd.Series, positions: pd.Series | None = None) -> dict:
+    equity = (1.0 + net).cumprod()
+    years = len(net) / PERIODS
+    total = equity.iloc[-1] - 1.0
+    cagr = equity.iloc[-1] ** (1.0 / years) - 1.0 if years > 0 else np.nan
+    vol = net.std() * np.sqrt(PERIODS)
+    downside = net[net < 0].std() * np.sqrt(PERIODS)
+    max_dd = (equity / equity.cummax() - 1.0).min()
+    stats = {
+        "total_return": total,
+        "cagr": cagr,
+        "volatility": vol,
+        "sharpe": net.mean() / net.std() * np.sqrt(PERIODS) if net.std() > 0 else np.nan,
+        "sortino": net.mean() * PERIODS / downside if downside > 0 else np.nan,
+        "max_drawdown": max_dd,
+        "calmar": cagr / abs(max_dd) if max_dd < 0 else np.nan,
+    }
+    return stats
