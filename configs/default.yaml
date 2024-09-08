@@ -71,3 +71,8 @@ tuning:
   enabled: true
   n_splits: 4
   models: [xgboost, lightgbm]
+
+backtest:
+  cost_bps: 5.0
+  threshold: 0.0
+  vol_target: 0.35
