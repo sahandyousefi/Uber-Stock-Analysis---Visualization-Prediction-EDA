@@ -59,3 +59,23 @@ def performance(net: pd.Series, positions: pd.Series | None = None) -> dict:
         stats["hit_rate"] = float((net[active] > 0).mean()) if active.any() else np.nan
         stats["turnover"] = float(positions.diff().abs().sum() / years)
     return stats
+
+
+def compare_strategies(
+    forecasts: pd.DataFrame,
+    realised: pd.Series,
+    cost_bps: float = 5.0,
+    threshold: float = 0.0,
+    variance: pd.Series | None = None,
+    vol_target: float | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    curves, rows = {}, []
+    bh = run_backtest(pd.Series(1.0, index=realised.index), realised, cost_bps)
+    curves["Buy & Hold"] = bh["equity"]
+    rows.append({"strategy": "Buy & Hold", **performance(bh["net"], bh["position"])})
+    for name in forecasts.columns:
+        pos = signal_positions(forecasts[name], threshold, variance=variance, vol_target=vol_target)
+        bt = run_backtest(pos, realised, cost_bps)
+        curves[name] = bt["equity"]
+        rows.append({"strategy": name, **performance(bt["net"], bt["position"])})
+    return pd.DataFrame(rows).set_index("strategy"), pd.DataFrame(curves)
