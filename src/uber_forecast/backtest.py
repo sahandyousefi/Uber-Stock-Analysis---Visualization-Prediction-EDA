@@ -53,4 +53,9 @@ def performance(net: pd.Series, positions: pd.Series | None = None) -> dict:
         "max_drawdown": max_dd,
         "calmar": cagr / abs(max_dd) if max_dd < 0 else np.nan,
     }
+    if positions is not None:
+        active = positions != 0
+        stats["exposure"] = float(active.mean())
+        stats["hit_rate"] = float((net[active] > 0).mean()) if active.any() else np.nan
+        stats["turnover"] = float(positions.diff().abs().sum() / years)
     return stats
