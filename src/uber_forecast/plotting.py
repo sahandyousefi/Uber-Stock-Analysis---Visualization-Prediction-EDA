@@ -108,3 +108,17 @@ def stl_plot(decomp: pd.DataFrame, path) -> Path:
         ax.set_ylabel(col.capitalize())
     axes[0].set_title("STL decomposition of log price (period = 21 trading days)")
     return save(fig, path)
+
+
+def forecast_vs_actual(close: pd.Series, actual: pd.Series, forecasts: pd.DataFrame, path) -> Path:
+    base = close.reindex(actual.index)
+    realised_price = base * np.exp(actual)
+    target_dates = close.index[close.index.get_indexer(actual.index) + 1]
+    fig, ax = plt.subplots(figsize=(12, 5))
+    ax.plot(target_dates, realised_price.to_numpy(), color="black", lw=1.4, label="Actual close")
+    for name in forecasts.columns:
+        ax.plot(target_dates, (base * np.exp(forecasts[name])).to_numpy(), lw=1.0, alpha=0.85, label=name)
+    ax.set_title("One-day-ahead price forecasts on the 2023 test period")
+    ax.set_ylabel("USD")
+    ax.legend(frameon=False, ncol=3)
+    return save(fig, path)
