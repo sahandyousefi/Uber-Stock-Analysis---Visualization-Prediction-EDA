@@ -122,3 +122,17 @@ def forecast_vs_actual(close: pd.Series, actual: pd.Series, forecasts: pd.DataFr
     ax.set_ylabel("USD")
     ax.legend(frameon=False, ncol=3)
     return save(fig, path)
+
+
+def metric_bars(metrics: pd.DataFrame, path, column: str = "rmse_ret", reference: str = "Random Walk") -> Path:
+    data = metrics[column].sort_values()
+    colors = [PALETTE[1] if name == reference else PALETTE[0] for name in data.index]
+    fig, ax = plt.subplots(figsize=(9, 5))
+    ax.barh(data.index, data.to_numpy() * 100, color=colors)
+    ax.axvline(metrics.loc[reference, column] * 100, color=PALETTE[1], ls="--", lw=1)
+    ax.set_xlabel("RMSE of next-day log return (%)")
+    ax.set_title("Out-of-sample error by model (lower is better)")
+    lo = data.min() * 100
+    ax.set_xlim(lo * 0.98, data.max() * 100 * 1.01)
+    ax.invert_yaxis()
+    return save(fig, path)
