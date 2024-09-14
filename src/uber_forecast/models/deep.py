@@ -35,6 +35,7 @@ class LSTMRegressor(nn.Module):
 
 
 def make_windows(values: np.ndarray, window: int) -> np.ndarray:
+    """Stack overlapping windows; row i ends at observation i + window - 1."""
     idx = np.arange(window)[None, :] + np.arange(len(values) - window + 1)[:, None]
     return values[idx]
 
