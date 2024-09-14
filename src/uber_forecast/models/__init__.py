@@ -5,6 +5,7 @@ from .baselines import HistoricalMean, MovingAverageReturn, RandomWalk
 
 
 def build_models(cfg: dict, names: list[str] | None = None, tuned: dict | None = None) -> dict[str, Forecaster]:
+    """Instantiate the forecasters named in ``names`` (all when omitted)."""
     from .deep import LSTMForecaster
     from .ml import lightgbm, random_forest, ridge, xgboost
     from .statistical import ARIMAForecaster, DampedHoltForecaster
