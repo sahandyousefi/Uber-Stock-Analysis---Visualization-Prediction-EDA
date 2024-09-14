@@ -40,6 +40,13 @@ def make_windows(values: np.ndarray, window: int) -> np.ndarray:
 
 
 class LSTMForecaster(Forecaster):
+    """LSTM on standardised feature windows with early stopping.
+
+    The last ``val_fraction`` of training windows is held out chronologically
+    for early stopping. The target is standardised and mapped back after
+    prediction. Features before the forecast date are kept so that the first
+    forecast of each block has a full look-back window.
+    """
 
     name = "LSTM"
 
