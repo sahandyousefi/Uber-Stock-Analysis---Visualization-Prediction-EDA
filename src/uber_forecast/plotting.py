@@ -136,3 +136,11 @@ def metric_bars(metrics: pd.DataFrame, path, column: str = "rmse_ret", reference
     ax.set_xlim(lo * 0.98, data.max() * 100 * 1.01)
     ax.invert_yaxis()
     return save(fig, path)
+
+
+def feature_importance(importance: pd.Series, path, top: int = 15) -> Path:
+    imp = importance.head(top).iloc[::-1]
+    fig, ax = plt.subplots(figsize=(8, 6))
+    ax.barh(imp.index, imp.to_numpy(), color=PALETTE[2])
+    ax.set_title("LightGBM feature importance (share of total gain)")
+    return save(fig, path)
