@@ -144,3 +144,14 @@ def feature_importance(importance: pd.Series, path, top: int = 15) -> Path:
     ax.barh(imp.index, imp.to_numpy(), color=PALETTE[2])
     ax.set_title("LightGBM feature importance (share of total gain)")
     return save(fig, path)
+
+
+def volatility_forecasts(realised_abs: pd.Series, forecasts: pd.DataFrame, path) -> Path:
+    fig, ax = plt.subplots(figsize=(12, 4.5))
+    ax.plot(realised_abs.index, realised_abs * np.sqrt(252), color=PALETTE[7], lw=0.8, label="|return| (annualised)")
+    for name in forecasts.columns:
+        ax.plot(forecasts.index, np.sqrt(forecasts[name] * 252), lw=1.3, label=name)
+    ax.set_title("One-day-ahead volatility forecasts, 2023")
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.legend(frameon=False, ncol=4)
+    return save(fig, path)
