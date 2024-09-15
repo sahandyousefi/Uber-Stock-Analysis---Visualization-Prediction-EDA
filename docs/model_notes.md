@@ -100,3 +100,7 @@ The ensemble forecast is the equal-weighted mean of Ridge, XGBoost, LightGBM and
 ## Diebold-Mariano test
 
 For loss differential `d(t) = e1(t)^2 - e2(t)^2` the statistic is `mean(d) / sqrt(LRV(d) / n)`, where the long-run variance uses `h - 1` autocovariances for an h-step forecast. The Harvey, Leybourne and Newbold (1997) correction multiplies it by `sqrt((n + 1 - 2h + h(h - 1) / n) / n)` and compares it with a Student-t distribution with `n - 1` degrees of freedom. A positive statistic means model 1 has the larger loss.
+
+## Backtest accounting
+
+The position held from the close of t to the close of t+1 is 1 if the forecast of `r(t+1)` exceeds the threshold and 0 otherwise. Daily net return is `position(t) (exp(r(t+1)) - 1) - cost |position(t) - position(t-1)|` with a cost of 5 basis points. In the volatility-targeted variant the position is multiplied by `min(1, target / forecast volatility)` with an annual target of 35%.
