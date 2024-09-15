@@ -165,3 +165,15 @@ def equity_curves(curves: pd.DataFrame, path) -> Path:
     ax.set_title("Growth of $1, long/flat strategies after 5 bps costs (2023)")
     ax.legend(frameon=False, ncol=3)
     return save(fig, path)
+
+
+def lstm_learning_curve(history: list[float], path) -> Path:
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.plot(range(1, len(history) + 1), history, marker="o", ms=3)
+    best = int(np.argmin(history))
+    ax.axvline(best + 1, color=PALETTE[1], ls="--", lw=1, label=f"best epoch {best + 1}")
+    ax.set_xlabel("Epoch")
+    ax.set_ylabel("Validation Huber loss")
+    ax.set_title("LSTM early stopping")
+    ax.legend(frameon=False)
+    return save(fig, path)
