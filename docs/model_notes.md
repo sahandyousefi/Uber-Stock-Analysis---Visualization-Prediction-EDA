@@ -86,3 +86,13 @@ Training details:
 ## Forecast combination
 
 The ensemble forecast is the equal-weighted mean of Ridge, XGBoost, LightGBM and LSTM forecasts. Simple averages are hard to beat in forecast combination because estimated weights are noisy.
+
+## Evaluation metrics
+
+| Metric | Definition |
+|:--|:--|
+| RMSE, MAE | Root mean squared and mean absolute error of the return forecast |
+| Price RMSE, MAPE | Errors after converting forecasts to prices, `P(t) exp(forecast)` |
+| Out-of-sample R2 | `1 - sum (r - f)^2 / sum r^2`, relative to a zero forecast (Campbell and Thompson, 2008) |
+| Directional accuracy | Share of days with `sign(f) = sign(r)`, undefined for an all-zero forecast |
+| QLIKE | `mean(r^2 / h - ln(r^2 / h) - 1)` for a variance forecast `h`, robust to noise in `r^2` as a volatility proxy (Patton, 2011) |
