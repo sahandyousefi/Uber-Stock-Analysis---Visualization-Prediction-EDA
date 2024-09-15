@@ -96,3 +96,7 @@ The ensemble forecast is the equal-weighted mean of Ridge, XGBoost, LightGBM and
 | Out-of-sample R2 | `1 - sum (r - f)^2 / sum r^2`, relative to a zero forecast (Campbell and Thompson, 2008) |
 | Directional accuracy | Share of days with `sign(f) = sign(r)`, undefined for an all-zero forecast |
 | QLIKE | `mean(r^2 / h - ln(r^2 / h) - 1)` for a variance forecast `h`, robust to noise in `r^2` as a volatility proxy (Patton, 2011) |
+
+## Diebold-Mariano test
+
+For loss differential `d(t) = e1(t)^2 - e2(t)^2` the statistic is `mean(d) / sqrt(LRV(d) / n)`, where the long-run variance uses `h - 1` autocovariances for an h-step forecast. The Harvey, Leybourne and Newbold (1997) correction multiplies it by `sqrt((n + 1 - 2h + h(h - 1) / n) / n)` and compares it with a Student-t distribution with `n - 1` degrees of freedom. A positive statistic means model 1 has the larger loss.
