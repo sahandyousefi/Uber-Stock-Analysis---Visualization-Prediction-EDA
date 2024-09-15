@@ -155,3 +155,13 @@ def volatility_forecasts(realised_abs: pd.Series, forecasts: pd.DataFrame, path)
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     ax.legend(frameon=False, ncol=4)
     return save(fig, path)
+
+
+def equity_curves(curves: pd.DataFrame, path) -> Path:
+    fig, ax = plt.subplots(figsize=(12, 5))
+    for name in curves.columns:
+        lw, color = (2.0, "black") if name == "Buy & Hold" else (1.1, None)
+        ax.plot(curves.index, curves[name], lw=lw, color=color, label=name)
+    ax.set_title("Growth of $1, long/flat strategies after 5 bps costs (2023)")
+    ax.legend(frameon=False, ncol=3)
+    return save(fig, path)
