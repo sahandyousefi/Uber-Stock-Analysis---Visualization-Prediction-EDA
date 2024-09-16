@@ -20,3 +20,8 @@ def test_overrides_are_merged_without_mutating_defaults():
     assert cfg["seed"] == 7
     assert cfg["models"]["lstm"] == base["models"]["lstm"]
     assert load_config()["seed"] == base["seed"]
+
+
+def test_deep_update_replaces_leaves_only():
+    out = _deep_update({"a": {"b": 1, "c": 2}, "d": 3}, {"a": {"b": 10}})
+    assert out == {"a": {"b": 10, "c": 2}, "d": 3}
