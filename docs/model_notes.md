@@ -104,3 +104,5 @@ For loss differential `d(t) = e1(t)^2 - e2(t)^2` the statistic is `mean(d) / sqr
 ## Backtest accounting
 
 The position held from the close of t to the close of t+1 is 1 if the forecast of `r(t+1)` exceeds the threshold and 0 otherwise. Daily net return is `position(t) (exp(r(t+1)) - 1) - cost |position(t) - position(t-1)|` with a cost of 5 basis points. In the volatility-targeted variant the position is multiplied by `min(1, target / forecast volatility)` with an annual target of 35%.
+
+Reported statistics: total return, CAGR, annualised volatility, Sharpe and Sortino ratios (zero risk-free rate), maximum drawdown, Calmar ratio, exposure, hit rate on active days and annual turnover.
