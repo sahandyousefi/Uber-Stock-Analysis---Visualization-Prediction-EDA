@@ -106,3 +106,12 @@ For loss differential `d(t) = e1(t)^2 - e2(t)^2` the statistic is `mean(d) / sqr
 The position held from the close of t to the close of t+1 is 1 if the forecast of `r(t+1)` exceeds the threshold and 0 otherwise. Daily net return is `position(t) (exp(r(t+1)) - 1) - cost |position(t) - position(t-1)|` with a cost of 5 basis points. In the volatility-targeted variant the position is multiplied by `min(1, target / forecast volatility)` with an annual target of 35%.
 
 Reported statistics: total return, CAGR, annualised volatility, Sharpe and Sortino ratios (zero risk-free rate), maximum drawdown, Calmar ratio, exposure, hit rate on active days and annual turnover.
+
+## References
+
+- Campbell, J. Y. and Thompson, S. B. (2008). Predicting excess stock returns out of sample. Review of Financial Studies, 21(4).
+- Diebold, F. X. and Mariano, R. S. (1995). Comparing predictive accuracy. Journal of Business and Economic Statistics, 13(3).
+- Glosten, L. R., Jagannathan, R. and Runkle, D. E. (1993). On the relation between the expected value and the volatility of the nominal excess return on stocks. Journal of Finance, 48(5).
+- Harvey, D., Leybourne, S. and Newbold, P. (1997). Testing the equality of prediction mean squared errors. International Journal of Forecasting, 13(2).
+- Hyndman, R. J. and Athanasopoulos, G. (2021). Forecasting: Principles and Practice, 3rd edition. OTexts.
+- Patton, A. J. (2011). Volatility forecast comparison using imperfect volatility proxies. Journal of Econometrics, 160(1).
