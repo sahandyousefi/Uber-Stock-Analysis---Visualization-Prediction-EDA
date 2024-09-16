@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 0.8.0
+
+- Vectorised backtest with transaction costs, volatility targeting and performance statistics.
+- Plotting module for all report figures.
+
 ## 0.7.0
 
 - LSTM forecaster in PyTorch with chronological early stopping.
