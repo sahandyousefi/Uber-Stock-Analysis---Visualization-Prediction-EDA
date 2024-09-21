@@ -43,3 +43,28 @@ def prepare(cfg: dict) -> Artifacts:
     data = make_supervised(frame, build_features(frame, cfg))
     log.info("dataset: %d rows, %d features, %s to %s", len(data), len(feature_columns(data)), data.index[0].date(), data.index[-1].date())
     return Artifacts(frame=frame, data=data)
+
+
+def run_diagnostics(cfg: dict, art: Artifacts) -> dict[str, pd.DataFrame]:
+    fig_dir, res_dir = _dirs(cfg)
+    frame = art.frame
+    log_price = np.log(frame["close"])
+    tables = {
+        "stationarity": diag.stationarity_table(
+            {"log_price": log_price, "log_return": frame["log_return"], "abs_return": frame["log_return"].abs()}
+        ),
+        "return_summary": diag.return_summary(frame["log_return"]).to_frame("UBER").join(
+            diag.return_summary(frame["bench_log_return"]).to_frame("QQQ")
+        ),
+        "residual_diagnostics": diag.residual_diagnostics(frame["log_return"]),
+    }
+    for name, table in tables.items():
+        table.to_csv(res_dir / f"{name}.csv", float_format="%.6g")
+
+    plotting.set_style()
+    plotting.price_overview(frame, fig_dir / "price_overview.png")
+    plotting.return_distribution(frame["log_return"], fig_dir / "return_distribution.png")
+    plotting.rolling_risk(frame, fig_dir / "rolling_volatility_drawdown.png")
+    plotting.acf_pacf(frame["log_return"], fig_dir / "acf_pacf.png")
+    plotting.stl_plot(diag.stl_decompose(log_price), fig_dir / "stl_decomposition.png")
+    return tables
