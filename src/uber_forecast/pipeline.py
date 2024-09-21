@@ -89,3 +89,35 @@ def tune(cfg: dict, art: Artifacts) -> dict:
     with open(res_dir / "tuned_params.json", "w", encoding="utf-8") as handle:
         json.dump(tuned, handle, indent=2)
     return tuned
+
+
+def run_forecasts(cfg: dict, art: Artifacts, names: list[str] | None = None, tuned: dict | None = None) -> Artifacts:
+    fig_dir, res_dir = _dirs(cfg)
+    returns = art.frame["log_return"]
+    models = build_models(cfg, names, tuned)
+    preds = {}
+    for key, model in models.items():
+        log.info("walk-forward: %s", key)
+        preds[model.name] = walk_forward(
+            model, art.data, returns, cfg["split"]["test_start"], cfg["walk_forward"]["refit_every"]
+        )
+        art.extras[key] = model
+
+    forecasts = pd.DataFrame(preds)
+
+    actual = art.data.loc[forecasts.index, TARGET]
+    metrics = forecast_metrics(actual, forecasts, art.frame["close"]).sort_values("rmse_ret")
+    reference = "Random Walk" if "Random Walk" in forecasts else forecasts.columns[0]
+    dm = dm_table(actual, forecasts, reference)
+    metrics = metrics.join(dm, how="left")
+
+    forecasts.assign(actual=actual).to_csv(res_dir / "forecasts.csv", float_format="%.6g")
+    metrics.to_csv(res_dir / "forecast_metrics.csv", float_format="%.6g")
+
+    plotting.set_style()
+    plotting.metric_bars(metrics, fig_dir / "model_rmse.png", reference=reference)
+    show = [c for c in [reference, metrics.index[0], "Ensemble (ML mean)"] if c in forecasts]
+    plotting.forecast_vs_actual(art.frame["close"], actual.loc["2023-09-01":], forecasts.loc["2023-09-01":, list(dict.fromkeys(show))], fig_dir / "forecast_vs_actual.png")
+
+    art.forecasts, art.metrics = forecasts, metrics
+    return art
