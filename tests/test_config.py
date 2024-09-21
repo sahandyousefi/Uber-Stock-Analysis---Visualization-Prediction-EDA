@@ -25,3 +25,8 @@ def test_overrides_are_merged_without_mutating_defaults():
 def test_deep_update_replaces_leaves_only():
     out = _deep_update({"a": {"b": 1, "c": 2}, "d": 3}, {"a": {"b": 10}})
     assert out == {"a": {"b": 10, "c": 2}, "d": 3}
+
+
+def test_resolve_relative_and_absolute():
+    assert resolve("data/raw") == PROJECT_ROOT / "data" / "raw"
+    assert resolve("/tmp/x") == Path("/tmp/x")
