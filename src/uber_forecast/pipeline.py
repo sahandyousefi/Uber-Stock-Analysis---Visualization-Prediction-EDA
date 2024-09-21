@@ -29,3 +29,10 @@ class Artifacts:
     metrics: pd.DataFrame = field(default_factory=pd.DataFrame)
     variance: pd.DataFrame = field(default_factory=pd.DataFrame)
     extras: dict = field(default_factory=dict)
+
+
+def _dirs(cfg: dict):
+    fig_dir, res_dir = resolve(cfg["output"]["figures"]), resolve(cfg["output"]["results"])
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    res_dir.mkdir(parents=True, exist_ok=True)
+    return fig_dir, res_dir
