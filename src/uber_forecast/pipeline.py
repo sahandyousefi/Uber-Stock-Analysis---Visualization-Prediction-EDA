@@ -118,6 +118,10 @@ def run_forecasts(cfg: dict, art: Artifacts, names: list[str] | None = None, tun
     plotting.metric_bars(metrics, fig_dir / "model_rmse.png", reference=reference)
     show = [c for c in [reference, metrics.index[0], "Ensemble (ML mean)"] if c in forecasts]
     plotting.forecast_vs_actual(art.frame["close"], actual.loc["2023-09-01":], forecasts.loc["2023-09-01":, list(dict.fromkeys(show))], fig_dir / "forecast_vs_actual.png")
+    if "lightgbm" in models:
+        imp = models["lightgbm"].feature_importance()
+        imp.to_csv(res_dir / "lightgbm_feature_importance.csv", header=["importance"], float_format="%.6g")
+        plotting.feature_importance(imp, fig_dir / "feature_importance.png")
 
     art.forecasts, art.metrics = forecasts, metrics
     return art
