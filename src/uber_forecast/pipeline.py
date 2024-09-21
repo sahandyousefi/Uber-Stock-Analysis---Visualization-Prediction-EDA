@@ -68,3 +68,24 @@ def run_diagnostics(cfg: dict, art: Artifacts) -> dict[str, pd.DataFrame]:
     plotting.acf_pacf(frame["log_return"], fig_dir / "acf_pacf.png")
     plotting.stl_plot(diag.stl_decompose(log_price), fig_dir / "stl_decomposition.png")
     return tables
+
+
+def tune(cfg: dict, art: Artifacts) -> dict:
+    _, res_dir = _dirs(cfg)
+    if not cfg["tuning"]["enabled"]:
+        return {}
+    pre = art.data.loc[art.data.index < pd.Timestamp(cfg["split"]["test_start"])]
+    X, y = pre[feature_columns(pre)], pre[TARGET]
+    factories = {"xgboost": xgboost, "lightgbm": lightgbm}
+    tuned = {}
+    for name in cfg["tuning"]["models"]:
+        params, table = tune_time_series(
+            factories[name], cfg["models"][name], SEARCH_SPACES[name], X, y,
+            n_splits=cfg["tuning"]["n_splits"], seed=cfg["seed"],
+        )
+        tuned[name] = params
+        table.to_csv(res_dir / f"tuning_{name}.csv", index=False, float_format="%.6g")
+        log.info("tuned %s: %s", name, params)
+    with open(res_dir / "tuned_params.json", "w", encoding="utf-8") as handle:
+        json.dump(tuned, handle, indent=2)
+    return tuned
