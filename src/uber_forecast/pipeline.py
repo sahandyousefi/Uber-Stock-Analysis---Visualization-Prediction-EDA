@@ -122,6 +122,8 @@ def run_forecasts(cfg: dict, art: Artifacts, names: list[str] | None = None, tun
         imp = models["lightgbm"].feature_importance()
         imp.to_csv(res_dir / "lightgbm_feature_importance.csv", header=["importance"], float_format="%.6g")
         plotting.feature_importance(imp, fig_dir / "feature_importance.png")
+    if "lstm" in models:
+        plotting.lstm_learning_curve(models["lstm"].history_, fig_dir / "lstm_learning_curve.png")
 
     art.forecasts, art.metrics = forecasts, metrics
     return art
