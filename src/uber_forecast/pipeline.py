@@ -36,3 +36,10 @@ def _dirs(cfg: dict):
     fig_dir.mkdir(parents=True, exist_ok=True)
     res_dir.mkdir(parents=True, exist_ok=True)
     return fig_dir, res_dir
+
+
+def prepare(cfg: dict) -> Artifacts:
+    frame = load_dataset(cfg)
+    data = make_supervised(frame, build_features(frame, cfg))
+    log.info("dataset: %d rows, %d features, %s to %s", len(data), len(feature_columns(data)), data.index[0].date(), data.index[-1].date())
+    return Artifacts(frame=frame, data=data)
