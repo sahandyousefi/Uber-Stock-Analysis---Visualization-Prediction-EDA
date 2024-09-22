@@ -130,3 +130,23 @@ def run_forecasts(cfg: dict, art: Artifacts, names: list[str] | None = None, tun
 
     art.forecasts, art.metrics = forecasts, metrics
     return art
+
+
+def run_volatility(cfg: dict, art: Artifacts) -> Artifacts:
+    fig_dir, res_dir = _dirs(cfg)
+    returns = art.frame["log_return"]
+    dates = art.data.index[art.data.index >= pd.Timestamp(cfg["split"]["test_start"])]
+    g = cfg["models"]["garch"]
+    garch = GARCHModel(p=g["p"], q=g["q"], dist=g["dist"])
+    models = [garch, EWMAVolatility(0.94), RollingVolatility(21)]
+    variance = walk_forward_variance(models, returns, dates, cfg["walk_forward"]["refit_every"])
+    realised = art.data.loc[dates, TARGET] ** 2
+    vm = volatility_metrics(realised, variance).sort_values("qlike")
+    vm.to_csv(res_dir / "volatility_metrics.csv", float_format="%.6g")
+
+    plotting.set_style()
+    shifted = art.data.loc[dates, TARGET].abs()
+    plotting.volatility_forecasts(shifted, variance, fig_dir / "volatility_forecasts.png")
+    art.variance = variance
+    art.extras["volatility_metrics"] = vm
+    return art
