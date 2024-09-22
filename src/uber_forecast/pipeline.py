@@ -143,6 +143,7 @@ def run_volatility(cfg: dict, art: Artifacts) -> Artifacts:
     realised = art.data.loc[dates, TARGET] ** 2
     vm = volatility_metrics(realised, variance).sort_values("qlike")
     vm.to_csv(res_dir / "volatility_metrics.csv", float_format="%.6g")
+    garch.fit(returns.loc[: dates[0]]).summary_params().to_csv(res_dir / "garch_params.csv", header=["estimate"], float_format="%.6g")
 
     plotting.set_style()
     shifted = art.data.loc[dates, TARGET].abs()
