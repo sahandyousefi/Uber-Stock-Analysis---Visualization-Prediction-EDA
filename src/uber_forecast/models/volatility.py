@@ -1,3 +1,5 @@
+"""Conditional volatility models and their walk-forward evaluation."""
+
 from __future__ import annotations
 
 import warnings
