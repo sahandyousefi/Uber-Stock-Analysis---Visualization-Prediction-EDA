@@ -150,3 +150,19 @@ def run_volatility(cfg: dict, art: Artifacts) -> Artifacts:
     art.variance = variance
     art.extras["volatility_metrics"] = vm
     return art
+
+
+def run_backtest(cfg: dict, art: Artifacts, strategies: list[str] | None = None) -> pd.DataFrame:
+    fig_dir, res_dir = _dirs(cfg)
+    b = cfg["backtest"]
+    realised = art.data.loc[art.forecasts.index, TARGET]
+    cols = strategies or [c for c in art.forecasts.columns if c != "Random Walk"]
+    garch_var = art.variance.iloc[:, 0] if not art.variance.empty else None
+
+    plain, curves = compare_strategies(art.forecasts[cols], realised, b["cost_bps"], b["threshold"])
+    plain.to_csv(res_dir / "backtest_long_flat.csv", float_format="%.6g")
+
+    plotting.set_style()
+    top = plain.drop(index="Buy & Hold").sort_values("sharpe", ascending=False).index[:4].tolist()
+    plotting.equity_curves(curves[["Buy & Hold", *top]], fig_dir / "equity_curves.png")
+    return plain
