@@ -104,6 +104,9 @@ def run_forecasts(cfg: dict, art: Artifacts, names: list[str] | None = None, tun
         art.extras[key] = model
 
     forecasts = pd.DataFrame(preds)
+    ml_cols = [m.name for k, m in models.items() if k in {"ridge", "lightgbm", "xgboost", "lstm"}]
+    if len(ml_cols) >= 2:
+        forecasts["Ensemble (ML mean)"] = forecasts[ml_cols].mean(axis=1)
 
     actual = art.data.loc[forecasts.index, TARGET]
     metrics = forecast_metrics(actual, forecasts, art.frame["close"]).sort_values("rmse_ret")
