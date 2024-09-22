@@ -161,6 +161,11 @@ def run_backtest(cfg: dict, art: Artifacts, strategies: list[str] | None = None)
 
     plain, curves = compare_strategies(art.forecasts[cols], realised, b["cost_bps"], b["threshold"])
     plain.to_csv(res_dir / "backtest_long_flat.csv", float_format="%.6g")
+    if garch_var is not None:
+        scaled, _ = compare_strategies(
+            art.forecasts[cols], realised, b["cost_bps"], b["threshold"], garch_var, b["vol_target"]
+        )
+        scaled.to_csv(res_dir / "backtest_vol_targeted.csv", float_format="%.6g")
 
     plotting.set_style()
     top = plain.drop(index="Buy & Hold").sort_values("sharpe", ascending=False).index[:4].tolist()
