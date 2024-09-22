@@ -92,6 +92,7 @@ def walk_forward(
 
 
 def forecast_metrics(actual: pd.Series, forecasts: pd.DataFrame, close: pd.Series) -> pd.DataFrame:
+    """Return-level and price-level accuracy for every forecast column."""
     rows = []
     base_close = close.reindex(actual.index)
     next_close = base_close * np.exp(actual)
