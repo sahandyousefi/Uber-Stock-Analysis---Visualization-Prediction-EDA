@@ -27,3 +27,33 @@ def _parser() -> argparse.ArgumentParser:
     dl.add_argument("--start", default=None)
     dl.add_argument("--end", default=None)
     return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    overrides = {"tuning": {"enabled": False}} if getattr(args, "no_tuning", False) else None
+    cfg = load_config(args.config, overrides)
+
+
+    art = pipeline.prepare(cfg)
+    if args.command == "diagnostics":
+        pipeline.run_diagnostics(cfg, art)
+    elif args.command == "forecast":
+        tuned = pipeline.tune(cfg, art)
+        pipeline.run_forecasts(cfg, art, args.models, tuned)
+        print(art.metrics.round(5).to_string())
+    elif args.command == "run":
+        pipeline.run_diagnostics(cfg, art)
+        tuned = pipeline.tune(cfg, art)
+        pipeline.run_forecasts(cfg, art, args.models, tuned)
+        pipeline.run_volatility(cfg, art)
+        summary = pipeline.run_backtest(cfg, art)
+        print(art.metrics.round(5).to_string())
+        print()
+        print(summary.round(3).to_string())
+    return 0
