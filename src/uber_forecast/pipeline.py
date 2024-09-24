@@ -172,3 +172,13 @@ def run_backtest(cfg: dict, art: Artifacts, strategies: list[str] | None = None)
     top = plain.drop(index="Buy & Hold").sort_values("sharpe", ascending=False).index[:4].tolist()
     plotting.equity_curves(curves[["Buy & Hold", *top]], fig_dir / "equity_curves.png")
     return plain
+
+
+def run_all(cfg: dict, names: list[str] | None = None) -> Artifacts:
+    art = prepare(cfg)
+    run_diagnostics(cfg, art)
+    tuned = tune(cfg, art)
+    run_forecasts(cfg, art, names, tuned)
+    run_volatility(cfg, art)
+    run_backtest(cfg, art)
+    return art
