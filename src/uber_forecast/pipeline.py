@@ -15,7 +15,7 @@ from .data import load_dataset
 from .evaluation import dm_table, forecast_metrics, volatility_metrics, walk_forward
 from .features import TARGET, build_features, feature_columns, make_supervised
 from .models import build_models
-from .models.ml import SEARCH_SPACES, lightgbm, tune_time_series, xgboost
+from .models.ml import SEARCH_SPACES, lightgbm, ridge, tune_time_series, xgboost
 from .models.volatility import EWMAVolatility, GARCHModel, RollingVolatility, walk_forward_variance
 
 log = logging.getLogger(__name__)
@@ -76,7 +76,7 @@ def tune(cfg: dict, art: Artifacts) -> dict:
         return {}
     pre = art.data.loc[art.data.index < pd.Timestamp(cfg["split"]["test_start"])]
     X, y = pre[feature_columns(pre)], pre[TARGET]
-    factories = {"xgboost": xgboost, "lightgbm": lightgbm}
+    factories = {"ridge": ridge, "xgboost": xgboost, "lightgbm": lightgbm}
     tuned = {}
     for name in cfg["tuning"]["models"]:
         params, table = tune_time_series(

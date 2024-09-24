@@ -64,6 +64,7 @@ def lightgbm(seed: int = 42, **params) -> SklearnForecaster:
 
 
 SEARCH_SPACES = {
+    "ridge": {"alpha": [10.0, 100.0, 1000.0, 10000.0]},
     "xgboost": {
         "max_depth": [2, 3],
         "learning_rate": [0.01, 0.03],

@@ -22,7 +22,7 @@ def build_models(cfg: dict, names: list[str] | None = None, tuned: dict | None =
         "arima": lambda: ARIMAForecaster(**m["arima"]),
         "ets": lambda: DampedHoltForecaster(**m["ets"]),
         "garch": lambda: GARCHForecaster(p=garch["p"], q=garch["q"], dist=garch["dist"]),
-        "ridge": lambda: ridge(seed=seed, **m["ridge"]),
+        "ridge": lambda: ridge(seed=seed, **tuned.get("ridge", m["ridge"])),
         "random_forest": lambda: random_forest(seed=seed, **m["random_forest"]),
         "xgboost": lambda: xgboost(seed=seed, **tuned.get("xgboost", m["xgboost"])),
         "lightgbm": lambda: lightgbm(seed=seed, **tuned.get("lightgbm", m["lightgbm"])),

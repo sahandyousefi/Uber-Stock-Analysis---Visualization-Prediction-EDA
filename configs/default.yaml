@@ -70,7 +70,7 @@ models:
 tuning:
   enabled: true
   n_splits: 4
-  models: [xgboost, lightgbm]
+  models: [ridge, xgboost, lightgbm]
 
 backtest:
   cost_bps: 5.0
