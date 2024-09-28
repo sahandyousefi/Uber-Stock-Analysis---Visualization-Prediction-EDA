@@ -39,6 +39,14 @@ def main(argv: list[str] | None = None) -> int:
     overrides = {"tuning": {"enabled": False}} if getattr(args, "no_tuning", False) else None
     cfg = load_config(args.config, overrides)
 
+    if args.command == "download":
+        start = args.start or cfg["data"]["start"]
+        end = args.end or cfg["data"]["end"]
+        for ticker in (cfg["data"]["ticker"], cfg["data"]["benchmark"]):
+            path = resolve(cfg["data"]["raw_dir"]) / f"{ticker}.csv"
+            download_prices(ticker, start, end, path)
+            logging.info("saved %s", path)
+        return 0
 
     art = pipeline.prepare(cfg)
     if args.command == "diagnostics":
