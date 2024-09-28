@@ -13,3 +13,8 @@ def test_parser_accepts_model_subset():
     assert args.command == "forecast"
     assert args.models == ["random_walk", "arima"]
     assert args.no_tuning
+
+
+def test_parser_rejects_unknown_model():
+    with pytest.raises(SystemExit):
+        cli._parser().parse_args(["forecast", "--models", "prophet"])
