@@ -105,6 +105,7 @@ class RollingVolatility:
 
 
 def walk_forward_variance(models: list, returns: pd.Series, dates: pd.Index, refit_every: int = 21) -> pd.DataFrame:
+    """Variance forecasts for the day after each date, refitting every block."""
     columns = {}
     for model in models:
         parts = []
