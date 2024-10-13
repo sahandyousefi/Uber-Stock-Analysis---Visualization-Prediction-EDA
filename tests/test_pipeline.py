@@ -10,3 +10,9 @@ from uber_forecast.features import TARGET
 def tmp_cfg(tmp_path):
     return load_config(overrides={"output": {"figures": str(tmp_path / "fig"), "results": str(tmp_path / "res")},
                                   "tuning": {"enabled": False}})
+
+
+def test_prepare_uses_bundled_data(tmp_cfg):
+    art = pipeline.prepare(tmp_cfg)
+    assert art.data[TARGET].notna().all()
+    assert art.data.index.max() < pd.Timestamp(tmp_cfg["data"]["end"])
