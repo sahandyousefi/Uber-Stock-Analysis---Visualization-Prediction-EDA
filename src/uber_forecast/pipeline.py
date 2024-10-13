@@ -1,3 +1,5 @@
+"""End-to-end analysis: diagnostics, walk-forward forecasting, volatility and backtest."""
+
 from __future__ import annotations
 
 import json
