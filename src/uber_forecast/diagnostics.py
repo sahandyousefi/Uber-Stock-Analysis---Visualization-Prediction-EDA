@@ -12,7 +12,9 @@ from statsmodels.tsa.stattools import adfuller, kpss
 
 def adf_test(series: pd.Series) -> dict:
     """Augmented Dickey-Fuller test; the null hypothesis is a unit root."""
-    stat, pvalue, lags, nobs, crit, _ = adfuller(series.dropna(), autolag="AIC")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", FutureWarning)
+        stat, pvalue, lags, nobs, crit, _ = adfuller(series.dropna(), autolag="AIC")
     return {"test": "ADF", "statistic": stat, "p_value": pvalue, "lags": lags, "crit_5pct": crit["5%"]}
 
 
@@ -53,7 +55,9 @@ def ljung_box(series: pd.Series, lags: tuple[int, ...] = (5, 10, 21)) -> pd.Data
 def arch_lm_test(series: pd.Series, lags: int = 10) -> dict:
     """Engle's ARCH-LM test for conditional heteroskedasticity."""
     x = series.dropna()
-    lm, lm_p, f, f_p = het_arch(x - x.mean(), nlags=lags)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", FutureWarning)
+        lm, lm_p, f, f_p = het_arch(x - x.mean(), nlags=lags)
     return {"test": "ARCH-LM", "lags": lags, "statistic": lm, "p_value": lm_p}
 
 
