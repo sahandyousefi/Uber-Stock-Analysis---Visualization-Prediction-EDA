@@ -1,0 +1,8 @@
+,series,test,statistic,p_value
+0,returns,Ljung-Box(5),10.9039,0.0533197
+1,returns,Ljung-Box(10),24.7279,0.00588574
+2,returns,Ljung-Box(21),51.8536,0.000200327
+3,squared_returns,Ljung-Box(5),262.273,1.27666e-54
+4,squared_returns,Ljung-Box(10),297.965,4.18673e-58
+5,squared_returns,Ljung-Box(21),321.285,1.45008e-55
+6,returns,ARCH-LM(10),218.328,2.39291e-41
