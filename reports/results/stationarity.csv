@@ -1,0 +1,4 @@
+series,adf_stat,adf_p,kpss_stat,kpss_p,verdict
+log_price,-1.9813,0.294833,0.413292,0.071426,non-stationary
+log_return,-9.26837,1.34762e-15,0.112177,0.1,stationary
+abs_return,-5.57451,1.4423e-06,0.362248,0.0934276,stationary
