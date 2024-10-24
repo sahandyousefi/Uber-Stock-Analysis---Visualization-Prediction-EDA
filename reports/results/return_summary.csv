@@ -1,0 +1,12 @@
+,UBER,QQQ
+observations,1168,1168
+mean_daily,0.000336298,0.000706908
+std_daily,0.0348405,0.0164266
+annualised_return,0.0847471,0.178141
+annualised_volatility,0.553076,0.260764
+skewness,0.505331,-0.563974
+excess_kurtosis,9.7791,6.13903
+min,-0.243713,-0.127592
+max,0.323959,0.0813086
+jarque_bera,4703.74,1896.05
+jarque_bera_p,0,0
