@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 0.9.0
+
+- End-to-end pipeline and `uber-forecast` command line interface with `run`, `forecast`, `diagnostics` and `download` commands.
+- Generated report figures and result tables under `reports/`.
+- Model comparison and backtest notebook.
+
 ## 0.8.0
 
 - Vectorised backtest with transaction costs, volatility targeting and performance statistics.
