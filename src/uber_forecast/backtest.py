@@ -69,6 +69,7 @@ def compare_strategies(
     variance: pd.Series | None = None,
     vol_target: float | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Backtest every forecast column next to buy-and-hold."""
     curves, rows = {}, []
     bh = run_backtest(pd.Series(1.0, index=realised.index), realised, cost_bps)
     curves["Buy & Hold"] = bh["equity"]
