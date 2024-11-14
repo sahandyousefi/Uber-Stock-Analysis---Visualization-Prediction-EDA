@@ -13,6 +13,12 @@ def signal_positions(
     variance: pd.Series | None = None,
     vol_target: float | None = None,
 ) -> pd.Series:
+    """Map forecasts to positions held over the next trading day.
+
+    Long when the forecast exceeds ``threshold``; short below ``-threshold`` if
+    shorting is allowed; flat otherwise. With a variance forecast and an annual
+    ``vol_target`` the position is scaled down, never levered above one.
+    """
     pos = (forecast > threshold).astype(float)
     if allow_short:
         pos = pos - (forecast < -threshold).astype(float)
