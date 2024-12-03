@@ -15,6 +15,21 @@ An end-to-end study of Uber Technologies (NYSE: UBER) daily prices from the May 
 
 The models were trained on data up to December 2022 and evaluated on the 249 trading days of 2023, with refits every 21 trading days. Statistical models use the full return history from May 2019; the feature-based models start in February 2020, once the 200-day moving average is available.
 
+| Model | RMSE return (%) | MAE return (%) | OOS R2 | Directional accuracy | Price MAPE (%) | DM stat vs RW | DM p-value |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| Random Walk | 2.286 | 1.770 | 0.000 | n/a | 1.764 | n/a | n/a |
+| Damped Holt (ETS) | 2.287 | 1.771 | -0.001 | 0.514 | 1.764 | 1.39 | 0.165 |
+| Historical Mean | 2.289 | 1.771 | -0.002 | 0.522 | 1.764 | 1.82 | 0.071 |
+| XGBoost | 2.289 | 1.767 | -0.003 | 0.538 | 1.761 | 0.32 | 0.748 |
+| AR(1)-GJR-GARCH(1,1)-t | 2.298 | 1.779 | -0.010 | 0.450 | 1.771 | 2.96 | 0.003 |
+| Random Forest | 2.306 | 1.777 | -0.017 | 0.526 | 1.769 | 1.52 | 0.130 |
+| Ensemble (ML mean) | 2.307 | 1.785 | -0.018 | 0.482 | 1.777 | 2.38 | 0.018 |
+| Ridge | 2.309 | 1.792 | -0.020 | 0.466 | 1.784 | 3.30 | 0.001 |
+| LightGBM | 2.317 | 1.781 | -0.027 | 0.530 | 1.774 | 1.57 | 0.118 |
+| MA(21) Return | 2.321 | 1.796 | -0.031 | 0.530 | 1.795 | 0.95 | 0.345 |
+| LSTM | 2.333 | 1.813 | -0.041 | 0.458 | 1.802 | 2.93 | 0.004 |
+| ARIMA(2,0,2) | 2.341 | 1.802 | -0.048 | 0.470 | 1.796 | 2.28 | 0.024 |
+
 ## Data
 
 | File | Content | Rows |
