@@ -11,6 +11,10 @@ An end-to-end study of Uber Technologies (NYSE: UBER) daily prices from the May 
 - **Risk models.** GJR-GARCH, EWMA and rolling-window volatility forecasts compared with the QLIKE loss.
 - **Backtest.** Long/flat strategies with transaction costs and optional GARCH volatility targeting, compared with buy and hold.
 
+## Key results (out of sample, 2023)
+
+The models were trained on data up to December 2022 and evaluated on the 249 trading days of 2023, with refits every 21 trading days. Statistical models use the full return history from May 2019; the feature-based models start in February 2020, once the 200-day moving average is available.
+
 ## Data
 
 | File | Content | Rows |
