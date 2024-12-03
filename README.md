@@ -44,6 +44,8 @@ What the numbers say:
 | XGBoost | 93.7% | 33.2% | 2.18 | -18.8% | 82% |
 | LightGBM | 60.3% | 23.9% | 2.12 | -11.3% | 42% |
 
+2023 was an exceptional year for UBER (+143%), so no timing rule beats buy and hold on return. The Random Forest and LightGBM signals roughly halve the maximum drawdown while staying in the market less than half of the time, which is the more realistic use of weak directional information.
+
 ## Data
 
 | File | Content | Rows |
