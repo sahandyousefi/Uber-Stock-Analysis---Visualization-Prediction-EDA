@@ -30,6 +30,12 @@ The models were trained on data up to December 2022 and evaluated on the 249 tra
 | LSTM | 2.333 | 1.813 | -0.041 | 0.458 | 1.802 | 2.93 | 0.004 |
 | ARIMA(2,0,2) | 2.341 | 1.802 | -0.048 | 0.470 | 1.796 | 2.28 | 0.024 |
 
+What the numbers say:
+
+1. **The random walk is not beaten on squared error.** No model has a lower RMSE, and the models that differ significantly under the Diebold-Mariano test are worse. For a liquid large-cap stock this is the expected result and matches the weak form of the efficient market hypothesis. Reporting it honestly is more useful than tuning until a test-set number looks good.
+2. **Direction is only marginally predictable.** XGBoost is right on 53.8% of days and the tree models cluster around 53%, but with 249 observations none of these hit rates is significantly above 50% (binomial test, p > 0.12).
+3. **Volatility is predictable.** Squared returns are strongly autocorrelated and the variance models track the level of risk closely. EWMA had the lowest QLIKE loss in 2023, with GJR-GARCH close behind.
+
 ## Data
 
 | File | Content | Rows |
