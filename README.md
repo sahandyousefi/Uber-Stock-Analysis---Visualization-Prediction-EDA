@@ -2,6 +2,15 @@
 
 An end-to-end study of Uber Technologies (NYSE: UBER) daily prices from the May 2019 IPO to the end of 2023. The project moves from exploratory analysis and formal time-series diagnostics to a leakage-free walk-forward comparison of eleven forecasting models, covering classical econometrics, gradient boosting and a recurrent neural network, and closes with volatility forecasting and a cost-aware trading backtest.
 
+## Highlights
+
+- **Proper time-series framing.** Stationarity (ADF and KPSS), autocorrelation (Ljung-Box), conditional heteroskedasticity (ARCH-LM) and STL decomposition decide the modelling choices instead of defaults.
+- **Eleven forecasters behind one interface.** Random walk, historical mean, moving-average momentum, ARIMA with AIC order selection, damped Holt exponential smoothing, AR-GJR-GARCH with Student-t errors, Ridge, Random Forest, XGBoost, LightGBM and an LSTM in PyTorch, plus an ensemble.
+- **No look-ahead.** Features use information up to the close of day t only; models are refit on an expanding window and every forecast is made strictly out of sample. Both properties are enforced by unit tests.
+- **Statistical evaluation.** Return and price errors, out-of-sample R2, directional accuracy and Diebold-Mariano tests against the random walk.
+- **Risk models.** GJR-GARCH, EWMA and rolling-window volatility forecasts compared with the QLIKE loss.
+- **Backtest.** Long/flat strategies with transaction costs and optional GARCH volatility targeting, compared with buy and hold.
+
 ## Data
 
 | File | Content | Rows |
