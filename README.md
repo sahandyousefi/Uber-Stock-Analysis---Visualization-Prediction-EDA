@@ -36,6 +36,14 @@ What the numbers say:
 2. **Direction is only marginally predictable.** XGBoost is right on 53.8% of days and the tree models cluster around 53%, but with 249 observations none of these hit rates is significantly above 50% (binomial test, p > 0.12).
 3. **Volatility is predictable.** Squared returns are strongly autocorrelated and the variance models track the level of risk closely. EWMA had the lowest QLIKE loss in 2023, with GJR-GARCH close behind.
 
+| Strategy (long/flat, 5 bps costs) | Total return | Volatility | Sharpe | Max drawdown | Time in market |
+|:--|--:|--:|--:|--:|--:|
+| Buy and hold | 142.7% | 36.2% | 2.66 | -19.7% | 100% |
+| MA(21) Return | 97.3% | 30.4% | 2.42 | -20.7% | 70% |
+| Random Forest | 56.3% | 21.4% | 2.22 | -9.9% | 37% |
+| XGBoost | 93.7% | 33.2% | 2.18 | -18.8% | 82% |
+| LightGBM | 60.3% | 23.9% | 2.12 | -11.3% | 42% |
+
 ## Data
 
 | File | Content | Rows |
