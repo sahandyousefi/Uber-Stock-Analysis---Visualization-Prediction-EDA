@@ -149,3 +149,13 @@ Equations and training details are in [docs/model_notes.md](docs/model_notes.md)
 ### 5. Evaluation protocol
 
 An expanding-window walk-forward over 2023. At the start of each block of 21 trading days (63 for the LSTM) the model is refit on every observation whose target was already known, and then produces one-step-ahead forecasts for each day of the block using only information up to that day. Statistical models keep their parameters fixed inside a block but update their filtered state daily. Accuracy is reported on returns and on prices, and the Diebold-Mariano test with the Harvey-Leybourne-Newbold small-sample correction compares every model with the random walk.
+
+### 6. Volatility forecasting
+
+| Model | Volatility RMSE | QLIKE |
+|:--|--:|--:|
+| EWMA (lambda = 0.94) | 0.0157 | 1.364 |
+| AR(1)-GJR-GARCH(1,1)-t | 0.0172 | 1.388 |
+| Rolling 21-day | 0.0160 | 1.435 |
+
+QLIKE is used as the main loss because it remains consistent when the squared return is a noisy proxy for true variance.
