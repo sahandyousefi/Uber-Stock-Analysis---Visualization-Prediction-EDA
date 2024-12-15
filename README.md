@@ -131,6 +131,19 @@ Forty-six features, all computed from data available at the close of day t:
 
 A dedicated test perturbs all prices after a date t and checks that no feature on or before t changes. Exact definitions are listed in [docs/feature_reference.md](docs/feature_reference.md).
 
+### 4. Models
+
+| Family | Model | Notes |
+|:--|:--|:--|
+| Benchmarks | Random walk, historical mean, MA(21) return | Must be beaten to claim any skill |
+| Linear time series | ARIMA(p,0,q) with constant | Order chosen by AIC over p, q in 0 to 3 at every refit |
+| Exponential smoothing | Damped additive trend on log price | State-space form so the filter can be updated without refitting |
+| Volatility | AR(1)-GJR-GARCH(1,1) with Student-t errors | Conditional mean used as return forecast, variance used for risk |
+| Linear ML | Ridge on standardised features | Penalty tuned with time-series cross-validation |
+| Tree ensembles | Random Forest, XGBoost, LightGBM | Shallow trees and strong regularisation; boosting tuned by grid search |
+| Deep learning | LSTM (PyTorch) | 20-day windows of 10 features, Huber loss, AdamW, early stopping on a chronological validation split |
+| Combination | Ensemble (mean of Ridge, XGBoost, LightGBM, LSTM) | Simple forecast averaging |
+
 ### 5. Evaluation protocol
 
 An expanding-window walk-forward over 2023. At the start of each block of 21 trading days (63 for the LSTM) the model is refit on every observation whose target was already known, and then produces one-step-ahead forecasts for each day of the block using only information up to that day. Statistical models keep their parameters fixed inside a block but update their filtered state daily. Accuracy is reported on returns and on prices, and the Diebold-Mariano test with the Harvey-Leybourne-Newbold small-sample correction compares every model with the random walk.
