@@ -51,6 +51,42 @@ What the numbers say:
   <img src="reports/figures/equity_curves.png" width="49%" alt="Equity curves of long/flat strategies">
 </p>
 
+## Repository structure
+
+```
+.
+├── configs/default.yaml          all parameters: dates, features, models, tuning, backtest
+├── data/raw/                     UBER and QQQ daily OHLCV, May 2019 to Dec 2023
+├── docs/
+│   ├── model_notes.md            equations and implementation notes for models, tests and metrics
+│   └── feature_reference.md      definition of every engineered feature
+├── notebooks/
+│   ├── 01_exploratory_analysis.ipynb
+│   ├── 02_time_series_diagnostics.ipynb
+│   ├── 03_model_comparison_and_backtest.ipynb
+│   └── archive/uber_stock_analysis_2022.ipynb
+├── reports/
+│   ├── figures/                  generated charts
+│   └── results/                  generated tables (CSV, JSON)
+├── src/uber_forecast/
+│   ├── data.py                   loading, validation, alignment, Yahoo Finance download
+│   ├── features.py               technical, volatility, market and calendar features
+│   ├── diagnostics.py            ADF, KPSS, Ljung-Box, ARCH-LM, Jarque-Bera, STL
+│   ├── evaluation.py             walk-forward engine, metrics, Diebold-Mariano, QLIKE
+│   ├── backtest.py               positions, costs, volatility targeting, performance
+│   ├── plotting.py               report figures
+│   ├── pipeline.py               orchestration of every stage
+│   ├── cli.py                    command line interface
+│   └── models/
+│       ├── base.py               Forecaster interface
+│       ├── baselines.py          random walk, historical mean, moving average
+│       ├── statistical.py        ARIMA, damped Holt (state space)
+│       ├── volatility.py         GJR-GARCH, EWMA, rolling variance
+│       ├── ml.py                 Ridge, Random Forest, XGBoost, LightGBM, time-series CV tuning
+│       └── deep.py               LSTM in PyTorch with early stopping
+└── tests/                        pytest suite, including look-ahead and leakage tests
+```
+
 ## Data
 
 | File | Content | Rows |
