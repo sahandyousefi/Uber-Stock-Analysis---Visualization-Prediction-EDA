@@ -144,6 +144,8 @@ A dedicated test perturbs all prices after a date t and checks that no feature o
 | Deep learning | LSTM (PyTorch) | 20-day windows of 10 features, Huber loss, AdamW, early stopping on a chronological validation split |
 | Combination | Ensemble (mean of Ridge, XGBoost, LightGBM, LSTM) | Simple forecast averaging |
 
+Equations and training details are in [docs/model_notes.md](docs/model_notes.md). Hyperparameters for Ridge, XGBoost and LightGBM are tuned once on pre-2023 data with a four-fold expanding `TimeSeriesSplit`; the test year is never used for tuning. Selected values are written to `reports/results/tuned_params.json`.
+
 ### 5. Evaluation protocol
 
 An expanding-window walk-forward over 2023. At the start of each block of 21 trading days (63 for the LSTM) the model is refit on every observation whose target was already known, and then produces one-step-ahead forecasts for each day of the block using only information up to that day. Statistical models keep their parameters fixed inside a block but update their filtered state daily. Accuracy is reported on returns and on prices, and the Diebold-Mariano test with the Harvey-Leybourne-Newbold small-sample correction compares every model with the random walk.
