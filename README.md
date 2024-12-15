@@ -46,6 +46,11 @@ What the numbers say:
 
 2023 was an exceptional year for UBER (+143%), so no timing rule beats buy and hold on return. The Random Forest and LightGBM signals roughly halve the maximum drawdown while staying in the market less than half of the time, which is the more realistic use of weak directional information.
 
+<p align="center">
+  <img src="reports/figures/model_rmse.png" width="49%" alt="Out-of-sample RMSE by model">
+  <img src="reports/figures/equity_curves.png" width="49%" alt="Equity curves of long/flat strategies">
+</p>
+
 ## Data
 
 | File | Content | Rows |
