@@ -184,3 +184,12 @@ Run the full pipeline (diagnostics, tuning, walk-forward forecasts, volatility m
 ```bash
 uber-forecast run
 ```
+
+Run only part of it:
+
+```bash
+uber-forecast diagnostics
+uber-forecast forecast --models random_walk arima lightgbm lstm
+uber-forecast forecast --no-tuning
+uber-forecast download --end 2024-06-28
+```
