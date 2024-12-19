@@ -193,3 +193,5 @@ uber-forecast forecast --models random_walk arima lightgbm lstm
 uber-forecast forecast --no-tuning
 uber-forecast download --end 2024-06-28
 ```
+
+The full run takes about a minute and a half on a laptop CPU. All randomness is seeded, so results are reproducible. Shortcuts are available through `make install`, `make run`, `make test` and `make notebooks`.
