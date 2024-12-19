@@ -207,3 +207,10 @@ pytest
 ```
 
 The suite covers data validation, indicator correctness (RSI bounds and extremes, beta recovery, Bollinger %B), the absence of look-ahead in features, the absence of leakage in the walk-forward loop, every model on synthetic data, GARCH forecasts that ignore future data, metric definitions, the Diebold-Mariano test, the backtest accounting, statistical tests on simulated series with known properties, figure generation, the CLI parser and an end-to-end pipeline run on the bundled data.
+
+## Limitations and next steps
+
+- A single test year in a strong bull market is a small sample for judging trading rules. A longer walk-forward that includes 2024 and other tickers would give a more reliable picture.
+- Only price, volume and one market index are used. Earnings dates, options-implied volatility, analyst revisions and news sentiment are natural extensions.
+- Forecasts are point estimates. Quantile regression or conformal prediction intervals would make the output more useful for risk management.
+- Transaction costs are a flat rate; slippage, borrowing costs and market impact are ignored.
