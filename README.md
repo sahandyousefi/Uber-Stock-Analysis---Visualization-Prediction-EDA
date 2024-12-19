@@ -195,3 +195,7 @@ uber-forecast download --end 2024-06-28
 ```
 
 The full run takes about a minute and a half on a laptop CPU. All randomness is seeded, so results are reproducible. Shortcuts are available through `make install`, `make run`, `make test` and `make notebooks`.
+
+## Configuration
+
+Everything lives in `configs/default.yaml`: sample dates, test start, refit frequency, feature windows, model hyperparameters, tuning grid, cost and volatility target. A different file can be passed with `uber-forecast --config path/to/config.yaml run`.
