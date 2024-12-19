@@ -83,6 +83,7 @@ SEARCH_SPACES = {
 def tune_time_series(
     factory, base_params: dict, grid: dict, X: pd.DataFrame, y: pd.Series, n_splits: int = 4, seed: int = 42
 ) -> tuple[dict, pd.DataFrame]:
+    """Grid search scored by mean squared error over expanding time-series folds."""
     splitter = TimeSeriesSplit(n_splits=n_splits)
     records = []
     for candidate in ParameterGrid(grid):
