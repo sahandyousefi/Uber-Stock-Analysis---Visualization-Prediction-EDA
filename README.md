@@ -167,3 +167,14 @@ QLIKE is used as the main loss because it remains consistent when the squared re
 ### 7. Backtest
 
 Each forecast is turned into a long position when the predicted return is positive and a flat position otherwise. Costs of 5 basis points are charged on every unit of turnover. A second variant scales positions by the GARCH volatility forecast towards a 35% annual target, never using leverage. Reported statistics are total return, CAGR, volatility, Sharpe, Sortino, maximum drawdown, Calmar, exposure, hit rate and annual turnover (`reports/results/backtest_*.csv`).
+
+## Getting started
+
+```bash
+git clone https://github.com/sahandyousefi/Uber-Stock-Analysis---Visualization-Prediction-EDA.git
+cd Uber-Stock-Analysis---Visualization-Prediction-EDA
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pip install -e .
+```
