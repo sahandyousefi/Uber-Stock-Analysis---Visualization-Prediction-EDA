@@ -199,3 +199,11 @@ The full run takes about a minute and a half on a laptop CPU. All randomness is 
 ## Configuration
 
 Everything lives in `configs/default.yaml`: sample dates, test start, refit frequency, feature windows, model hyperparameters, tuning grid, cost and volatility target. A different file can be passed with `uber-forecast --config path/to/config.yaml run`.
+
+## Testing
+
+```bash
+pytest
+```
+
+The suite covers data validation, indicator correctness (RSI bounds and extremes, beta recovery, Bollinger %B), the absence of look-ahead in features, the absence of leakage in the walk-forward loop, every model on synthetic data, GARCH forecasts that ignore future data, metric definitions, the Diebold-Mariano test, the backtest accounting, statistical tests on simulated series with known properties, figure generation, the CLI parser and an end-to-end pipeline run on the bundled data.
