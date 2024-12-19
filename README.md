@@ -178,3 +178,9 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 pip install -e .
 ```
+
+Run the full pipeline (diagnostics, tuning, walk-forward forecasts, volatility models, backtest):
+
+```bash
+uber-forecast run
+```
