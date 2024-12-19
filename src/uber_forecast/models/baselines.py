@@ -36,6 +36,7 @@ class HistoricalMean(Forecaster):
 
 
 class MovingAverageReturn(Forecaster):
+    """Trailing mean of recent returns, a simple momentum rule."""
 
     def __init__(self, window: int = 21):
         self.window = window
