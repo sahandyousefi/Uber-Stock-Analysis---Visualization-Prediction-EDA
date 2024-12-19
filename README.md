@@ -159,3 +159,7 @@ An expanding-window walk-forward over 2023. At the start of each block of 21 tra
 | Rolling 21-day | 0.0160 | 1.435 |
 
 QLIKE is used as the main loss because it remains consistent when the squared return is a noisy proxy for true variance.
+
+<p align="center">
+  <img src="reports/figures/volatility_forecasts.png" width="85%" alt="Volatility forecasts">
+</p>
