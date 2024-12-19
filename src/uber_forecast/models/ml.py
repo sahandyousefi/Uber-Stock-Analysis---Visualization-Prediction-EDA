@@ -17,6 +17,7 @@ from .base import Forecaster
 
 
 class SklearnForecaster(Forecaster):
+    """Adapter for any scikit-learn compatible regressor."""
 
     def __init__(self, name: str, estimator):
         self.name = name
