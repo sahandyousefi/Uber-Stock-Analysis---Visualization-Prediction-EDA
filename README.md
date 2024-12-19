@@ -163,3 +163,7 @@ QLIKE is used as the main loss because it remains consistent when the squared re
 <p align="center">
   <img src="reports/figures/volatility_forecasts.png" width="85%" alt="Volatility forecasts">
 </p>
+
+### 7. Backtest
+
+Each forecast is turned into a long position when the predicted return is positive and a flat position otherwise. Costs of 5 basis points are charged on every unit of turnover. A second variant scales positions by the GARCH volatility forecast towards a 35% annual target, never using leverage. Reported statistics are total return, CAGR, volatility, Sharpe, Sortino, maximum drawdown, Calmar, exposure, hit rate and annual turnover (`reports/results/backtest_*.csv`).
