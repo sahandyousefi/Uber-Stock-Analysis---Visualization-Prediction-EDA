@@ -32,6 +32,7 @@ def signal_positions(
 
 
 def run_backtest(positions: pd.Series, realised: pd.Series, cost_bps: float = 5.0) -> pd.DataFrame:
+    """Daily strategy returns; ``realised`` is the log return earned by the position."""
     pos = positions.reindex(realised.index).fillna(0.0)
     simple = np.expm1(realised)
     turnover = pos.diff().abs()
