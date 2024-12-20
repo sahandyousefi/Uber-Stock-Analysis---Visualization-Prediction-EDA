@@ -76,6 +76,7 @@ class GARCHForecaster(Forecaster):
 
 
 class EWMAVolatility:
+    """RiskMetrics exponentially weighted variance."""
 
     def __init__(self, lam: float = 0.94):
         self.lam = lam
