@@ -19,6 +19,13 @@ def _positional(series: pd.Series) -> pd.Series:
 
 
 def _one_step_from_filter(results, series: pd.Series, dates: pd.Index) -> pd.Series:
+    """One-step forecasts made at each date in ``dates`` from fixed parameters.
+
+    ``results.apply`` re-runs the Kalman filter on the extended sample without
+    re-estimating. The fitted value at position s is the forecast of s made at
+    s - 1, so the forecast made at date t is the fitted value one position later.
+    The final date has no next observation, so it uses ``forecast(1)``.
+    """
     applied = results.apply(_positional(series))
     fitted = pd.Series(np.asarray(applied.fittedvalues), index=series.index)
     ahead = fitted.shift(-1)
