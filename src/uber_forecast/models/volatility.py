@@ -92,6 +92,7 @@ class EWMAVolatility:
 
 
 class RollingVolatility:
+    """Equal-weighted historical variance over a trailing window."""
 
     def __init__(self, window: int = 21):
         self.window = window
