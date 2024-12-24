@@ -1,3 +1,12 @@
+"""Command line entry point.
+
+Examples
+--------
+    uber-forecast run
+    uber-forecast forecast --models random_walk arima lightgbm
+    uber-forecast download --end 2024-06-28
+"""
+
 from __future__ import annotations
 
 import argparse
