@@ -1,3 +1,5 @@
+"""Statistical diagnostics for price and return series."""
+
 from __future__ import annotations
 
 import warnings
