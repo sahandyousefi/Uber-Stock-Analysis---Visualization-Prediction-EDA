@@ -73,6 +73,7 @@ def run_diagnostics(cfg: dict, art: Artifacts) -> dict[str, pd.DataFrame]:
 
 
 def tune(cfg: dict, art: Artifacts) -> dict:
+    """Tune boosting models on data strictly before the test period."""
     _, res_dir = _dirs(cfg)
     if not cfg["tuning"]["enabled"]:
         return {}
