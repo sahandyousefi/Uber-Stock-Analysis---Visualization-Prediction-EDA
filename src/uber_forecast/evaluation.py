@@ -1,3 +1,5 @@
+"""Walk-forward evaluation and forecast accuracy metrics."""
+
 from __future__ import annotations
 
 import logging
