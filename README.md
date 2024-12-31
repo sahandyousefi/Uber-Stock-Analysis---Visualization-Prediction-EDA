@@ -216,3 +216,8 @@ The suite covers data validation, indicator correctness (RSI bounds and extremes
 - Only price, volume and one market index are used. Earnings dates, options-implied volatility, analyst revisions and news sentiment are natural extensions.
 - Forecasts are point estimates. Quantile regression or conformal prediction intervals would make the output more useful for risk management.
 - Transaction costs are a flat rate; slippage, borrowing costs and market impact are ignored.
+
+## Author
+
+**Sahand Yousefi**, Data Scientist
+GitHub: [sahandyousefi](https://github.com/sahandyousefi)
