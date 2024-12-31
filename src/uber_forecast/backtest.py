@@ -46,6 +46,7 @@ def run_backtest(positions: pd.Series, realised: pd.Series, cost_bps: float = 5.
 
 
 def performance(net: pd.Series, positions: pd.Series | None = None) -> dict:
+    """Standard performance statistics for a daily simple-return series."""
     equity = (1.0 + net).cumprod()
     years = len(net) / PERIODS
     total = equity.iloc[-1] - 1.0
