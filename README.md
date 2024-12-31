@@ -221,3 +221,7 @@ The suite covers data validation, indicator correctness (RSI bounds and extremes
 
 **Sahand Yousefi**, Data Scientist
 GitHub: [sahandyousefi](https://github.com/sahandyousefi)
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
