@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows semantic versioning.
 
+## 1.0.0
+
+- Full documentation: README with results, model notes and feature reference.
+- Version 1.0.0 of the package and command line interface.
+
 ## 0.9.0
 
 - End-to-end pipeline and `uber-forecast` command line interface with `run`, `forecast`, `diagnostics` and `download` commands.
